@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Flor } from '@/ui/brand';
 import { Alert } from '@/components/ui/page';
-import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 
 export function NoEncontrado() {
@@ -15,27 +14,12 @@ export function NoEncontrado() {
   );
 }
 
-/** Esqueleto de carga. `variante` ajusta la forma. */
-export function Cargando({ variante = 'texto' }: { variante?: 'texto' | 'tarjetas' | 'tabla' }) {
-  if (variante === 'tarjetas')
-    return (
-      <div role="status" aria-label="Cargando" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {[0, 1, 2].map((i) => <Skeleton key={i} className="h-36" />)}
-      </div>
-    );
-  if (variante === 'tabla')
-    return (
-      <div role="status" aria-label="Cargando" className="grid gap-2">
-        <Skeleton className="h-10" />
-        {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-14" />)}
-      </div>
-    );
+/** Carga: la flor que respira, igual en todos los sistemas Eco. */
+export function Cargando({ texto = 'Cargando…' }: { variante?: 'texto' | 'tarjetas' | 'tabla'; texto?: string }) {
   return (
-    <div role="status" aria-label="Cargando" className="grid gap-3">
-      <Skeleton className="h-8 w-2/5" />
-      <Skeleton className="h-4 w-full" />
-      <Skeleton className="h-4 w-11/12" />
-      <Skeleton className="h-4 w-3/4" />
+    <div role="status" className="flex min-h-60 flex-col items-center justify-center gap-3 text-muted-foreground">
+      <Flor className="size-14 animate-respirar motion-reduce:animate-none" />
+      <span className="text-sm">{texto}</span>
     </div>
   );
 }

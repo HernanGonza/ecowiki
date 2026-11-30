@@ -114,6 +114,7 @@
   --radius-2xl: calc(var(--radius) + 12px);
   --animate-shimmer: shimmer 1.6s infinite linear;
   --animate-float: float 7s ease-in-out infinite;
+  --animate-respirar: eco-respirar 5s ease-in-out infinite;
   --animate-pulse-ring: pulse-ring 2s ease-out infinite;
   --animate-pop: pop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   @keyframes pop {
@@ -312,3 +313,6 @@ main altcha-widget { --altcha-color-border: var(--border); }
 @media (max-height: 627px) { .ingreso-columna { zoom: 0.9; } }
 @media (max-height: 567px) { .ingreso-columna { zoom: 0.8; } }
 @media (max-height: 507px) { .ingreso-columna { zoom: 0.7; } }
+
+/* Carga: la flor que respira, igual en todos los sistemas Eco. */
+@keyframes eco-respirar { 0%, 100% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(1.05) rotate(3deg); } }

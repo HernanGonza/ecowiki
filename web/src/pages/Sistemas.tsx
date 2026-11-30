@@ -12,11 +12,10 @@ import { Contador } from '@/components/Contador';
 import { Badge } from '@/components/ui/badge';
 import { Empty, PageEnter, PageHeader } from '@/components/ui/page';
 import { Reveal } from '@/components/ui/reveal';
-import { Skeleton } from '@/components/ui/skeleton';
 
 function History({ id }: { id: string }) {
   const { data, loading, error } = useAsync(() => api.get<SystemCheck[]>(`/systems/${id}/history${q({ horas: 24 })}`), [id]);
-  if (loading) return <Skeleton className="h-10" />;
+  if (loading) return <Cargando />;
   if (error) return <ErrorMsg msg={error} />;
   const checks = (data ?? []).slice(-120);
   if (!checks.length) return <p className="text-sm text-muted-foreground">Sin verificaciones en las últimas 24 horas.</p>;
