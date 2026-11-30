@@ -45,12 +45,30 @@ export function crearRouterSso({ sso = config.sso } = {}) {
     buscarUsuarioPorCorreo: crearBuscarUsuarioPorCorreo({ query, hashClave: hashClaveAleatoria(argon2) }),
   });
 
-  async function abrirSesion(req, res, usuario) {
+  async function abrirSesion(req, res, usuario, claims) {
+    await aplicarRol(req, usuario.id, claims?.rol);
     const token = await createSession(usuario.id, req.ip, req.get('user-agent'), true);
     await query('UPDATE users SET last_login_at = now() WHERE id = $1', [usuario.id]);
     req.auditUserId = usuario.id;
     await audit(req, 'login_sso', 'sesion');
     res.cookie(COOKIE_NAME, token, cookieOptions());
+  }
+
+  /**
+   * El claim `rol` (cargado en Personal) define el administrador global; sin él se conserva el local.
+   * Nunca deja la wiki sin un administrador global activo. Los roles por espacio se siguen gestionando acá.
+   */
+  async function aplicarRol(req, id, rol) {
+    if (rol !== 'admin' && rol !== 'lector') return;
+    const { rowCount } = await query(
+      `UPDATE users SET es_admin_global = $2
+        WHERE id = $1 AND es_admin_global <> $2
+          AND ($2 OR EXISTS (SELECT 1 FROM users o WHERE o.es_admin_global AND o.activo AND o.id <> $1))`,
+      [id, rol === 'admin'],
+    );
+    if (!rowCount) return;
+    req.auditUserId = id;
+    await audit(req, `rol_desde_portal:${rol}`, 'usuario', id);
   }
 
   // Nunca se loguean tokens, pases ni claims: solo ruta y motivo (el motivo no llega al cliente).

@@ -31,6 +31,8 @@ export const config = {
     portalUrl: process.env.SSO_PORTAL_URL || null, // origen exacto del portal (anti-CSRF y enlace "sin acceso")
     inicioUrl: process.env.WIKI_INICIO_URL || '/wiki/', // relativo: el nginx de ecodatos quita /wiki/
   },
+  // Ingreso con correo y contraseña de la wiki. Con LOGIN_LOCAL=false solo se entra por EcoPortal.
+  loginLocal: process.env.LOGIN_LOCAL !== 'false',
   portalUrl: process.env.PORTAL_URL || null,
   vaultwardenUrl: process.env.VAULTWARDEN_URL || null,
   adminEmail: process.env.ADMIN_EMAIL || null,
@@ -43,6 +45,9 @@ if (config.sessionSecret.length < 32) {
 }
 if (config.sso.jwksUrl && (!config.sso.issuer || !config.sso.portalUrl)) {
   throw new Error('Con SSO_JWKS_URL también hay que definir SSO_ISSUER y SSO_PORTAL_URL');
+}
+if (!config.loginLocal && (!config.sso.jwksUrl || !config.portalUrl)) {
+  throw new Error('LOGIN_LOCAL=false exige SSO_JWKS_URL y PORTAL_URL: si no, nadie podría ingresar');
 }
 if (!IDENT.test(config.db.appUser)) {
   throw new Error('APP_DB_USER solo admite minúsculas, números y guion bajo');

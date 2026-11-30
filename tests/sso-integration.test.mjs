@@ -265,10 +265,43 @@ test('servidor real (server.js): /api/auth/sso ya no existe y /auth/config devue
     const viejo = await post('/api/auth/sso', { token: 'x.y.z' });
     assert.equal(viejo.status, 401, 'cae en requireAuth: la ruta no existe');
     const cfg = await (await fetch(`${url}/api/auth/config`)).json();
-    assert.deepEqual(cfg, { portal_url: 'https://ecodatos.ecologia.misiones.gob.ar/portal/' });
+    assert.deepEqual(cfg, { portal_url: 'https://ecodatos.ecologia.misiones.gob.ar/portal/', login_local: true });
     assert.equal((await fetch(`${url}/sso/acceso`)).status, 404);
     assert.equal((await post('/sso/login', {})).status, 404);
   } finally {
     hijo.kill('SIGTERM');
+  }
+});
+
+test('rol del portal: define el admin global; sin rol se conserva y nunca deja sin admin', async () => {
+  const email = 'con.rol@wiki.test';
+  const es = async (e) => (await sql('SELECT es_admin_global FROM users WHERE lower(email)=$1', [e]))[0].es_admin_global;
+  const entrar = async (e, rol) => assert.equal((await login(await pase({ email: e, extra: rol ? { rol } : {} }), { 'x-forwarded-for': '203.0.113.77' })).status, 302);
+  await entrar(email, 'admin');
+  assert.equal(await es(email), true);
+  await entrar(email);
+  assert.equal(await es(email), true);
+  await entrar(email, 'inventado');
+  assert.equal(await es(email), true);
+  await entrar(email, 'lector');
+  assert.equal(await es(email), false);
+  await sql('UPDATE users SET es_admin_global = false WHERE lower(email) <> $1', [ADMIN]);
+  await entrar(ADMIN, 'lector');
+  assert.equal(await es(ADMIN), true);
+});
+
+test('LOGIN_LOCAL=false: dejan de valer las sesiones que no vienen del portal', async () => {
+  const { config } = await import('../api/src/config.js');
+  const { createSession, resolveSession } = await import('../api/src/auth/session.js');
+  const [{ id }] = await sql('SELECT id FROM users WHERE lower(email)=$1', [ADMIN]);
+  const local = await createSession(id, '127.0.0.1', 'prueba');
+  const portal = await createSession(id, '127.0.0.1', 'prueba', true);
+  assert.ok(await resolveSession(local));
+  config.loginLocal = false;
+  try {
+    assert.equal(await resolveSession(local), null);
+    assert.ok(await resolveSession(portal));
+  } finally {
+    config.loginLocal = true;
   }
 });

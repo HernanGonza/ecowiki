@@ -38,8 +38,9 @@ export async function resolveSession(token) {
         SET last_seen_at = now(), expires_at = now() + $2 * interval '1 millisecond'
        FROM users u
       WHERE s.id = $1 AND s.expires_at > now() AND u.id = s.user_id AND u.activo
+        AND (s.via_sso OR $3)
       RETURNING s.id AS session_id, s.via_sso, u.id, u.email, u.nombre, u.es_admin_global, u.must_change_password`,
-    [id, IDLE_MS],
+    [id, IDLE_MS, config.loginLocal],
   );
   return rows[0] ?? null;
 }

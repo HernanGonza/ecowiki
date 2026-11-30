@@ -1,0 +1,17 @@
+# Agregar o reemplazar en .env de la wiki en la VM de producción. El resto viene de .env.example.
+# Raíz del dominio propio: NO definir COMPOSE_FILE ni usar docker-compose.ecodatos.yml.
+WIKI_BASE_PATH=/
+PUBLIC_BASE_URL=https://ecowiki.ecologia.misiones.gob.ar/
+WIKI_INICIO_URL=/
+COOKIE_SECURE=true
+VAULTWARDEN_URL=https://ecoclaves.ecologia.misiones.gob.ar/
+
+# Ingreso único (EcoPortal)
+SSO_ISSUER=https://ecoportal.ecologia.misiones.gob.ar
+SSO_JWKS_URL=https://ecoportal.ecologia.misiones.gob.ar/.well-known/jwks.json
+SSO_AUDIENCE=wiki
+SSO_PORTAL_URL=https://ecoportal.ecologia.misiones.gob.ar/
+PORTAL_URL=https://ecoportal.ecologia.misiones.gob.ar/
+
+# Pasar a false recién cuando el ingreso por EcoPortal esté probado y haya un admin cargado en Personal.
+LOGIN_LOCAL=true

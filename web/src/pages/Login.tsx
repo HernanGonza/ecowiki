@@ -13,7 +13,7 @@ import { invalidarBusqueda } from '@/layout/CommandPalette';
 
 export function Login() {
   const { me, login, loading } = useAuth();
-  const cfg = useAsync(() => api.get<{ portal_url: string | null }>('/auth/config'), []);
+  const cfg = useAsync(() => api.get<{ portal_url: string | null; login_local: boolean }>('/auth/config'), []);
   const nav = useNavigate();
   const loc = useLocation();
   const from = (loc.state as { from?: string } | null)?.from ?? '/';
@@ -63,24 +63,28 @@ export function Login() {
           <Logo className="mb-8 lg:hidden" />
           <h2 className="text-3xl font-bold tracking-tight">Ingresar</h2>
           <p className="mb-7 mt-1 text-sm text-muted-foreground">Con tu cuenta del Ministerio.</p>
-          <motion.form key={sacudir} animate={sacudir ? { x: [0, -10, 10, -6, 6, 0] } : {}} transition={{ duration: 0.4 }} onSubmit={onSubmit} className="grid gap-4">
-            <Field label="Correo electrónico">{(id) => <Input id={id} type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus placeholder="nombre@misiones.gob.ar" />}</Field>
-            <Field label="Contraseña">
-              {(id) => (
-                <div className="relative">
-                  <Input id={id} type={ver ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required className="pr-11" />
-                  <button type="button" onClick={() => setVer(!ver)} aria-label={ver ? 'Ocultar contraseña' : 'Mostrar contraseña'} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-foreground">
-                    {ver ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                  </button>
-                </div>
+          {cfg.loading ? null : cfg.data?.login_local === false ? (
+            <Button asChild size="lg" className="w-full"><a href={cfg.data.portal_url ?? '/'}><LogIn />Ingresar con EcoPortal</a></Button>
+          ) : (
+            <motion.form key={sacudir} animate={sacudir ? { x: [0, -10, 10, -6, 6, 0] } : {}} transition={{ duration: 0.4 }} onSubmit={onSubmit} className="grid gap-4">
+              <Field label="Correo electrónico">{(id) => <Input id={id} type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus placeholder="nombre@misiones.gob.ar" />}</Field>
+              <Field label="Contraseña">
+                {(id) => (
+                  <div className="relative">
+                    <Input id={id} type={ver ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required className="pr-11" />
+                    <button type="button" onClick={() => setVer(!ver)} aria-label={ver ? 'Ocultar contraseña' : 'Mostrar contraseña'} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-foreground">
+                      {ver ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                    </button>
+                  </div>
+                )}
+              </Field>
+              {error && <Alert>{error}</Alert>}
+              {cfg.data?.portal_url && (
+                <Button asChild variant="outline" size="lg" className="w-full"><a href={cfg.data.portal_url}>Ingresar con EcoPortal</a></Button>
               )}
-            </Field>
-            {error && <Alert>{error}</Alert>}
-            {cfg.data?.portal_url && (
-              <Button asChild variant="outline" size="lg" className="w-full"><a href={cfg.data.portal_url}>Ingresar con el portal del Ministerio</a></Button>
-            )}
-            <Button type="submit" size="lg" loading={busy} className="mt-1 w-full"><LogIn />Ingresar</Button>
-          </motion.form>
+              <Button type="submit" size="lg" loading={busy} className="mt-1 w-full"><LogIn />Ingresar</Button>
+            </motion.form>
+          )}
         </motion.div>
       </section>
     </main>

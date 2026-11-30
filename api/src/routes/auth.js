@@ -4,7 +4,7 @@ import argon2 from 'argon2';
 import { z } from 'zod';
 import { config } from '../config.js';
 import { query } from '../db.js';
-import { h, parse, badRequest, AppError } from '../http.js';
+import { h, parse, badRequest, notFound, AppError } from '../http.js';
 import { audit } from '../services/audit.js';
 import {
   COOKIE_NAME, cookieOptions, createSession, deleteSession, hashToken,
@@ -64,7 +64,8 @@ export async function buildMe(user) {
     email: user.email,
     nombre: user.nombre,
     es_admin_global: user.es_admin_global,
-    must_change_password: user.must_change_password,
+    must_change_password: config.loginLocal && user.must_change_password,
+    login_local: config.loginLocal,
     spaces,
   };
 }
@@ -72,7 +73,10 @@ export async function buildMe(user) {
 /** Rutas sin sesión. */
 export const publicAuth = Router();
 
-publicAuth.post('/login', loginLimiter, h(async (req, res) => {
+/** Con el ingreso propio apagado, estas rutas no existen. */
+const soloLoginLocal = (_req, _res, next) => next(config.loginLocal ? undefined : notFound());
+
+publicAuth.post('/login', soloLoginLocal, loginLimiter, h(async (req, res) => {
   if (!req.is('application/json')) throw new AppError(415, 'unsupported_media_type', 'Se requiere Content-Type: application/json');
   const generic = new AppError(401, 'invalid_credentials', 'Credenciales incorrectas');
   let body;
@@ -103,7 +107,7 @@ publicAuth.post('/login', loginLimiter, h(async (req, res) => {
 
 /** Datos para que la pantalla de ingreso sepa si hay portal. */
 publicAuth.get('/config', h(async (_req, res) => {
-  res.json({ portal_url: config.portalUrl });
+  res.json({ portal_url: config.portalUrl, login_local: config.loginLocal });
 }));
 
 /** Rutas con sesión (se montan detrás de requireAuth). */
@@ -125,7 +129,7 @@ const changeSchema = z.object({
   nueva: passwordSchema,
 });
 
-privateAuth.post('/change-password', changePasswordLimiter, h(async (req, res) => {
+privateAuth.post('/change-password', soloLoginLocal, changePasswordLimiter, h(async (req, res) => {
   const body = parse(changeSchema, req.body);
   const { rows } = await query('SELECT password_hash FROM users WHERE id = $1', [req.user.id]);
   if (!(await argon2.verify(rows[0].password_hash, body.actual).catch(() => false))) {

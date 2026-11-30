@@ -10,6 +10,7 @@ export interface Me {
   nombre: string;
   es_admin_global: boolean;
   must_change_password: boolean;
+  login_local: boolean;
   spaces: { slug: string; nombre: string; rol: Rol }[];
 }
 

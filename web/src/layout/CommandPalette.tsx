@@ -169,7 +169,7 @@ function Palette() {
                         <Command.Item value="cambiar tema modo oscuro claro" onSelect={() => { alternar(); setOpen(false); }} className={itemCls}>
                           {oscuro ? <Sun /> : <Moon />}{oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
                         </Command.Item>
-                        {me && <Command.Item value="cambiar contrasena clave" onSelect={() => ir('/cambiar-password')} className={itemCls}><BookOpen />Cambiar contraseña</Command.Item>}
+                        {me?.login_local && <Command.Item value="cambiar contrasena clave" onSelect={() => ir('/cambiar-password')} className={itemCls}><BookOpen />Cambiar contraseña</Command.Item>}
                         {me ? <Command.Item value="salir cerrar sesion" onSelect={async () => { setOpen(false); invalidarBusqueda(); await logout(); nav('/login'); }} className={itemCls}>
                           <LogOut />Cerrar sesión ({me.nombre})
                         </Command.Item> : <Command.Item value="ingresar iniciar sesion login" onSelect={() => ir('/login')} className={itemCls}><LogIn />Ingresar</Command.Item>}

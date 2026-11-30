@@ -65,7 +65,7 @@ export function Header() {
                 <DropdownSeparator />
                 {esAdminDeAlgo && <DropdownItem onSelect={() => nav('/admin')}><Shield />Administración</DropdownItem>}
                 {esAdminDeAlgo && <DropdownItem onSelect={() => nav('/auditoria')}><History />Auditoría</DropdownItem>}
-                <DropdownItem onSelect={() => nav('/cambiar-password')}><KeyRound />Cambiar contraseña</DropdownItem>
+                {me.login_local && <DropdownItem onSelect={() => nav('/cambiar-password')}><KeyRound />Cambiar contraseña</DropdownItem>}
                 <DropdownSeparator />
                 <DropdownItem onSelect={async () => { invalidarBusqueda(); await logout(); nav('/login'); }}><LogOut />Cerrar sesión</DropdownItem>
               </DropdownContent>

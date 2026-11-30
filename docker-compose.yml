@@ -1,4 +1,4 @@
-name: wiki-mernr
+name: ecowiki
 
 services:
   db:
@@ -38,7 +38,8 @@ services:
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       ADMIN_EMAIL: ${ADMIN_EMAIL:?definir ADMIN_EMAIL en .env}
       ADMIN_PASSWORD_INICIAL: ${ADMIN_PASSWORD_INICIAL:?definir ADMIN_PASSWORD_INICIAL en .env}
-      # Ingreso único RS256 (sin SSO_JWKS_URL queda desactivado)
+      # false = solo se entra por EcoPortal. Activarlo recién cuando el portal esté probado.
+      LOGIN_LOCAL: ${LOGIN_LOCAL:-true}
       SSO_ISSUER: ${SSO_ISSUER:-}
       SSO_JWKS_URL: ${SSO_JWKS_URL:-}
       SSO_AUDIENCE: ${SSO_AUDIENCE:-wiki}
@@ -49,12 +50,6 @@ services:
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
     volumes:
       - wiki_files:/data/files
-    # Hairpin: la API baja el JWKS del portal por HTTPS (https://ecodatos.../portal/.well-known/jwks.json) y ese
-    # dominio está en esta MISMA VM. Desde un contenedor, la IP pública suele no responder (NAT hairpin).
-    # Si el curl de la guía de despliegue (README) falla, descomentar para que el nombre resuelva al host
-    # (nginx de ecodatos, 443). El certificado sigue validándose contra el nombre: no hace falta desactivar TLS.
-    # extra_hosts:
-    #   - "ecodatos.ecologia.misiones.gob.ar:host-gateway"
     command: ["sh", "-c", "node src/migrate.js && node src/seed.js && exec node src/server.js"]
     networks:
       - wiki_net
@@ -74,11 +69,11 @@ services:
     depends_on:
       api:
         condition: service_healthy
-    ports:
-      # Solo localhost: lo alcanza el proxy interno (despliegue/proxy).
-      - "127.0.0.1:8090:80"
     networks:
-      - wiki_net
+      wiki_net: {}
+      proxy_frontend:
+        aliases:
+          - ecowiki
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/api/health"]
       interval: 10s
@@ -88,6 +83,9 @@ services:
 networks:
   wiki_net:
     name: wiki_net
+  proxy_frontend:
+    external: true
+    name: proxy_frontend
 
 volumes:
   wiki_db:
