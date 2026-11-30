@@ -5,7 +5,7 @@ import type { Me, Rol } from '../api/types';
 interface AuthValue {
   me: Me | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<Me>;
+  login: (email: string, password: string, altcha: string) => Promise<Me>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
   /** Rol del usuario en un espacio (el ministerio es siempre `general`). */
@@ -38,8 +38,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void refresh();
   }, [refresh]);
 
-  const login = useCallback(async (email: string, password: string) => {
-    const user = await api.post<Me>('/auth/login', { email, password });
+  const login = useCallback(async (email: string, password: string, altcha: string) => {
+    const user = await api.post<Me>('/auth/login', { email, password, altcha });
     setMe(user);
     return user;
   }, []);

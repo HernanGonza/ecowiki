@@ -31,7 +31,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[90rem] items-center gap-2 px-4 sm:gap-3 sm:px-6">
-        <Link to="/" aria-label="Wiki Ecología Misiones, inicio" className="mr-1 rounded-xl transition hover:opacity-85">
+        <Link to="/" aria-label="ECOwiki, inicio" className="mr-1 rounded-xl transition hover:opacity-85">
           <Logo compacto />
         </Link>
         <div className="hidden md:block"><SpaceSwitcher /></div>

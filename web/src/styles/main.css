@@ -145,6 +145,20 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
+  /* La "manito" en todo lo que se puede accionar (igual en todos los sistemas Eco). */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="menuitem"]:not([data-disabled]),
+  [role="option"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="switch"]:not(:disabled),
+  select:not(:disabled),
+  summary,
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="file"]:not(:disabled),
+  input[type="submit"]:not(:disabled) { cursor: pointer; }
   ::selection { background: color-mix(in oklab, var(--rosa) 55%, transparent); }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
   @media (prefers-reduced-motion: reduce) {
@@ -152,6 +166,23 @@
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
 }
+
+/* Flor grande del ingreso: la misma entrada y flotación en todos los sistemas Eco. */
+.flor-entrada {
+  filter: drop-shadow(0 25px 25px rgb(0 0 0 / 0.15));
+  animation: eco-entrada 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, eco-flotar 7s ease-in-out 0.9s infinite;
+}
+@keyframes eco-entrada {
+  0% { opacity: 0; scale: 0.5; transform: rotate(-40deg); }
+  55% { opacity: 1; scale: 1.08; transform: rotate(6deg); }
+  78% { scale: 0.98; transform: rotate(-2deg); }
+  100% { opacity: 1; scale: 1; transform: rotate(0deg); }
+}
+@keyframes eco-flotar {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -10px; rotate: 4deg; }
+}
+@media (prefers-reduced-motion: reduce) { .flor-entrada { animation: none; } }
 
 /* Barra de scroll fina */
 * { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--foreground) 22%, transparent) transparent; }
@@ -197,8 +228,8 @@
 .wiki-swal .swal2-title { font-weight: 700; font-size: 1.3rem; color: var(--foreground); }
 .wiki-swal .swal2-html-container { color: var(--muted-foreground); font-size: 0.95rem; }
 .wiki-swal .swal2-actions { gap: 0.6rem; }
-.wiki-swal .swal2-styled { border: 0; cursor: pointer; font: inherit; border-radius: 999px; font-weight: 600; padding: 0.6rem 1.3rem; box-shadow: none; transition: transform 0.15s, filter 0.15s; }
-.wiki-swal .swal2-styled:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.wiki-swal .swal2-actions button { border: 0; cursor: pointer; font: inherit; border-radius: 999px; font-weight: 600; padding: 0.6rem 1.3rem; box-shadow: none; transition: transform 0.15s, filter 0.15s; }
+.wiki-swal .swal2-actions button:hover { filter: brightness(1.08); transform: translateY(-1px); }
 .wiki-swal .swal2-confirm { background: var(--primary); color: var(--primary-foreground); }
 .wiki-swal .swal2-confirm.swal-peligro { background: var(--destructive); color: #fff; }
 .wiki-swal .swal2-cancel { background: var(--secondary); color: var(--secondary-foreground); }
@@ -258,3 +289,26 @@
 .org ul.v > li::after { content: ''; position: absolute; left: 0; top: 24px; width: 16px; border-top: 2px solid var(--org-line); }
 .org ul.v > li > .org-box { white-space: nowrap; max-width: none; text-align: left; }
 .org ul.v > li > ul { margin-left: 0; }
+
+/* Captcha del ingreso: misma apariencia que en ECOsoporte. */
+altcha-widget {
+  --altcha-border-radius: var(--radius-xl);
+  --altcha-color-base: var(--card);
+  --altcha-color-border: var(--input);
+  --altcha-color-border-focus: var(--ring);
+  --altcha-color-text: var(--foreground);
+  --altcha-color-footer-bg: var(--secondary);
+  --altcha-color-error-text: var(--destructive);
+  --altcha-color-active: var(--primary);
+  --altcha-max-width: 100%;
+  display: block;
+  min-height: 3.5rem;
+}
+altcha-widget input { accent-color: var(--primary); }
+altcha-widget { font-size: 0.875rem; }
+main altcha-widget { --altcha-color-border: var(--border); }
+
+/* Ingreso sin desplazamiento: en pantallas bajas el formulario se achica (igual en los sistemas Eco). */
+@media (max-height: 627px) { .ingreso-columna { zoom: 0.9; } }
+@media (max-height: 567px) { .ingreso-columna { zoom: 0.8; } }
+@media (max-height: 507px) { .ingreso-columna { zoom: 0.7; } }

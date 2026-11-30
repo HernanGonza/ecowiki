@@ -41,5 +41,5 @@ export function Cargando({ variante = 'texto' }: { variante?: 'texto' | 'tarjeta
 }
 
 export function ErrorMsg({ msg }: { msg: string | null }) {
-  return msg ? <Alert>{msg}</Alert> : null;
+  return msg ? <Alert fijo>{msg}</Alert> : null;
 }

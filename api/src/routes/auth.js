@@ -6,6 +6,7 @@ import { config } from '../config.js';
 import { query } from '../db.js';
 import { h, parse, badRequest, notFound, AppError } from '../http.js';
 import { audit } from '../services/audit.js';
+import { crearDesafio, exigirCaptcha } from '../auth/captcha.js';
 import {
   COOKIE_NAME, cookieOptions, createSession, deleteSession, hashToken,
 } from '../auth/session.js';
@@ -76,15 +77,22 @@ export const publicAuth = Router();
 /** Con el ingreso propio apagado, estas rutas no existen. */
 const soloLoginLocal = (_req, _res, next) => next(config.loginLocal ? undefined : notFound());
 
+const desafioLimiter = rateLimit({ windowMs: 60 * 1000, limit: 60, standardHeaders: 'draft-7', legacyHeaders: false });
+
+publicAuth.get('/altcha', soloLoginLocal, desafioLimiter, h(async (_req, res) => {
+  res.set('Cache-Control', 'no-store').json(await crearDesafio());
+}));
+
 publicAuth.post('/login', soloLoginLocal, loginLimiter, h(async (req, res) => {
   if (!req.is('application/json')) throw new AppError(415, 'unsupported_media_type', 'Se requiere Content-Type: application/json');
-  const generic = new AppError(401, 'invalid_credentials', 'Credenciales incorrectas');
+  const generic = new AppError(401, 'invalid_credentials', 'El correo o la contraseña no son correctos.');
   let body;
   try {
     body = parse(loginSchema, req.body);
   } catch {
     throw generic;
   }
+  await exigirCaptcha(req.body?.altcha);
   const { rows } = await query(
     `SELECT id, email, nombre, password_hash, activo, must_change_password, es_admin_global
        FROM users WHERE lower(email) = lower($1)`,

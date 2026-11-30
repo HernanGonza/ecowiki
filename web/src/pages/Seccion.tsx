@@ -27,7 +27,7 @@ function Contenido({ espacio, seccion, pagina }: { espacio: string; seccion: Sec
     [espacio, seccion.slug, pagina],
   );
   if (loading) return <Cargando />;
-  if (!data) return status === 404 ? <NoEncontrado /> : <Alert>No se pudo cargar la página.</Alert>;
+  if (!data) return status === 404 ? <NoEncontrado /> : <Alert fijo>No se pudo cargar la página.</Alert>;
   const pendiente = data.contenido_json ? data.contenido_json.length === 0 : PENDIENTE.test(data.contenido_md);
   return (
     <div className="flex items-start gap-8">

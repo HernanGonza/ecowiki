@@ -14,6 +14,7 @@
 // prueba (se borran) y deja la IP de origen bloqueada 15 min por la prueba de rate limit
 // (reiniciar el contenedor api lo libera: `docker compose restart api`).
 import http from 'node:http';
+import { createHash } from 'node:crypto';
 
 const BASE = (process.env.BASE_URL ?? 'http://127.0.0.1:8090').replace(/\/$/, '');
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
@@ -36,9 +37,18 @@ function check(nombre, cond, detalle = '') {
 const section = (t) => console.log(`\n${t}`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** Resuelve el captcha del ingreso como lo hace el navegador. */
+async function resolverCaptcha() {
+  const d = await (await fetch(`${BASE}/api/auth/altcha`)).json();
+  let number = 0;
+  while (number <= d.maxnumber && createHash('sha256').update(d.salt + number).digest('hex') !== d.challenge) number++;
+  return Buffer.from(JSON.stringify({ algorithm: d.algorithm, challenge: d.challenge, number, salt: d.salt, signature: d.signature })).toString('base64');
+}
+
 class Client {
   constructor(nombre) { this.nombre = nombre; this.cookie = ''; this.lastSetCookie = ''; }
   async req(method, path, body) {
+    if (method === 'POST' && path === '/auth/login') body = { ...body, altcha: await resolverCaptcha() };
     const headers = {};
     if (method !== 'GET') headers['Content-Type'] = 'application/json';
     if (this.cookie) headers.Cookie = this.cookie;

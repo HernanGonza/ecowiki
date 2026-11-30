@@ -29,7 +29,7 @@ export const config = {
     jwksUrl: process.env.SSO_JWKS_URL || null,
     audience: process.env.SSO_AUDIENCE || 'wiki',
     portalUrl: process.env.SSO_PORTAL_URL || null, // origen exacto del portal (anti-CSRF y enlace "sin acceso")
-    inicioUrl: process.env.WIKI_INICIO_URL || '/wiki/', // relativo: el nginx de ecodatos quita /wiki/
+    inicioUrl: process.env.WIKI_INICIO_URL || '/', // siempre la página principal
   },
   // Ingreso con correo y contraseña de la wiki. Con LOGIN_LOCAL=false solo se entra por EcoPortal.
   loginLocal: process.env.LOGIN_LOCAL !== 'false',

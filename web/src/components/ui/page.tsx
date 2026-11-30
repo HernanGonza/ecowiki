@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { alerta, toast } from '@/ui/feedback';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { AlertCircle, ChevronRight, Inbox } from 'lucide-react';
@@ -55,15 +56,28 @@ export function SectionTitle({ children, aside }: { children: ReactNode; aside?:
   );
 }
 
-export function Alert({ children, tone = 'error', className }: { children: ReactNode; tone?: 'error' | 'warn' | 'info'; className?: string }) {
+/**
+ * Los errores se muestran con SweetAlert2 (dentro de un cajón, como aviso breve para no quitarle el foco).
+ * `fijo` además deja el texto en la página, para cuando no hay otro contenido que mostrar.
+ * Las advertencias y notas (`warn`, `info`) quedan escritas en la página.
+ */
+export function Alert({ children, tone = 'error', className, fijo = false }: { children: ReactNode; tone?: 'error' | 'warn' | 'info'; className?: string; fijo?: boolean }) {
+  const caja = useRef<HTMLDivElement>(null);
+  const emergente = tone === 'error';
+  useEffect(() => {
+    const texto = emergente ? caja.current?.textContent : '';
+    if (!texto) return;
+    if (document.querySelector('[role="dialog"][data-state="open"]')) toast.error(texto);
+    else alerta('No se pudo completar', texto, 'error');
+  }, [emergente, children]);
   const tones = {
     error: 'border-destructive/30 bg-destructive/8 text-destructive',
     warn: 'border-warning/40 bg-warning/10 text-foreground',
     info: 'border-primary/25 bg-primary/8 text-foreground',
   } as const;
   return (
-    <motion.div role={tone === 'error' ? 'alert' : 'status'} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}
-      className={cn('flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm', tones[tone], className)}>
+    <motion.div ref={caja} hidden={emergente && !fijo} role={emergente ? undefined : 'status'} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}
+      className={cn('items-start gap-2.5 rounded-xl border px-4 py-3 text-sm', !(emergente && !fijo) && 'flex', tones[tone], className)}>
       <AlertCircle className="mt-0.5 size-4 shrink-0" />
       <div className="min-w-0 flex-1">{children}</div>
     </motion.div>

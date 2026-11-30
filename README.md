@@ -96,7 +96,7 @@ dependencia `jose`). Contrato: `login-central/docs/sso/CONTRATO.md`. Rutas públ
 | `SSO_ISSUER` | `iss` del portal, ej. `https://ecodatos.ecologia.misiones.gob.ar/portal` (incluye el path). |
 | `SSO_AUDIENCE` | Id de la Wiki en el portal (`wiki`). |
 | `SSO_PORTAL_URL` | URL del portal (`https://ecodatos.ecologia.misiones.gob.ar/portal/`): enlace "sin acceso" y, de ella, el origen del anti-CSRF. |
-| `WIKI_INICIO_URL` | Destino del 302 (def. `/wiki/`; relativo porque el nginx de ecodatos quita el prefijo). En desarrollo: `/`. |
+| `WIKI_INICIO_URL` | Destino del 302 (def. `/`, la página principal). Solo si la wiki cuelga de un prefijo (`/wiki/`) hay que indicarlo. |
 | `PORTAL_URL` | Solo para el botón de `/login`. |
 
 **Usuarios y roles.** La misma búsqueda por correo (minúsculas) sirve para acceso y login:

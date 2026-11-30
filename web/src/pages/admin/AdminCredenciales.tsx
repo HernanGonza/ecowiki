@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useParams } from 'react-router-dom';
-import { ExternalLink, KeyRound, Pencil, Plus, ShieldAlert, Trash2 } from 'lucide-react';
+import { ExternalLink, KeyRound, Pencil, Plus, Trash2 } from 'lucide-react';
 import { api } from '@/api/client';
 import type { AdminSystem, CredentialRef } from '@/api/types';
 import { errMsg, useAsync } from '@/lib';
@@ -50,9 +50,8 @@ export function AdminCredenciales() {
     <section>
       <Alert tone="warn" className="mb-5">
         <div className="flex flex-wrap items-center gap-x-2">
-          <ShieldAlert className="inline size-4" />
-          <span>Esta lista guarda <strong>solo el nombre del item</strong> en Vaultwarden. Nunca cargar contraseñas, claves ni tokens, ni en las notas.</span>
-          {data?.vault_url && <a href={data.vault_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"><ExternalLink className="size-3.5" />Abrir Vaultwarden</a>}
+          <span>Esta lista guarda <strong>solo el nombre del item</strong> en ECOclaves. Nunca cargar contraseñas, claves ni tokens, ni en las notas.</span>
+          {data?.vault_url && <a href={data.vault_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"><ExternalLink className="size-3.5" />Abrir ECOclaves</a>}
         </div>
       </Alert>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -64,7 +63,7 @@ export function AdminCredenciales() {
       {!!data?.items.length && (
         <TableWrap>
           <Table>
-            <THead><tr><TH>Título</TH><TH>Usuario de referencia</TH><TH>Item en Vaultwarden</TH><TH>Colección</TH><TH className="text-right">Acciones</TH></tr></THead>
+            <THead><tr><TH>Título</TH><TH>Usuario de referencia</TH><TH>Item en ECOclaves</TH><TH>Colección</TH><TH className="text-right">Acciones</TH></tr></THead>
             <tbody>
               {data.items.map((c) => (
                 <TR key={c.id}>
@@ -85,7 +84,7 @@ export function AdminCredenciales() {
         </TableWrap>
       )}
 
-      <Sheet open={abierto} onOpenChange={setAbierto} title={editId ? 'Editar referencia' : 'Nueva referencia'} description="Solo el nombre del item de Vaultwarden, nunca el secreto.">
+      <Sheet open={abierto} onOpenChange={setAbierto} title={editId ? 'Editar referencia' : 'Nueva referencia'} description="Solo el nombre del item de ECOclaves, nunca el secreto.">
         <form onSubmit={guardar} className="grid gap-4">
           <Field label="Título">{(id) => <Input id={id} value={f.titulo} onChange={(e) => set('titulo', e.target.value)} required autoFocus />}</Field>
           <Field label="Usuario de referencia" hint="p. ej. root@srv-x">{(id) => <Input id={id} value={f.usuario_referencia} onChange={(e) => set('usuario_referencia', e.target.value)} />}</Field>
@@ -95,7 +94,7 @@ export function AdminCredenciales() {
               {(sistemas.data ?? []).map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
             </Select>
           )}</Field>
-          <Field label="Nombre del item en Vaultwarden">{(id) => <Input id={id} value={f.vault_item_name} onChange={(e) => set('vault_item_name', e.target.value)} required />}</Field>
+          <Field label="Nombre del item en ECOclaves">{(id) => <Input id={id} value={f.vault_item_name} onChange={(e) => set('vault_item_name', e.target.value)} required />}</Field>
           <Field label="Colección">{(id) => <Input id={id} value={f.vault_collection} onChange={(e) => set('vault_collection', e.target.value)} />}</Field>
           <Field label="Notas (sin secretos)">{(id) => <Input id={id} value={f.notas} onChange={(e) => set('notas', e.target.value)} />}</Field>
           {err && <Alert>{err}</Alert>}
