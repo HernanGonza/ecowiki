@@ -132,7 +132,7 @@ async function assertAnotherAdmin(excludeId) {
 }
 
 adminGlobal.patch('/users/:id', h(async (req, res) => {
-  const id = parse(z.string().uuid(), req.params.id);
+  const id = parse(z.guid(), req.params.id);
   const b = parse(patchUser, req.body);
   const cur = await query('SELECT * FROM users WHERE id = $1', [id]);
   const u = cur.rows[0];
@@ -161,7 +161,7 @@ adminGlobal.patch('/users/:id', h(async (req, res) => {
 
 // "Borrar" = desactivar.
 adminGlobal.delete('/users/:id', h(async (req, res) => {
-  const id = parse(z.string().uuid(), req.params.id);
+  const id = parse(z.guid(), req.params.id);
   if (id === req.user.id) throw badRequest('No se puede desactivar el propio usuario');
   const cur = await query('SELECT es_admin_global, activo FROM users WHERE id = $1', [id]);
   if (!cur.rows[0]) throw notFound();
@@ -173,7 +173,7 @@ adminGlobal.delete('/users/:id', h(async (req, res) => {
 }));
 
 adminGlobal.put('/users/:id/roles/:slug', h(async (req, res) => {
-  const id = parse(z.string().uuid(), req.params.id);
+  const id = parse(z.guid(), req.params.id);
   const { rol } = parse(z.object({ rol: rolS }), req.body);
   const sp = await query(`SELECT id FROM spaces WHERE slug = $1 AND slug <> 'ministerio'`, [req.params.slug]);
   if (!sp.rows[0]) throw notFound('Espacio no encontrado');
@@ -189,7 +189,7 @@ adminGlobal.put('/users/:id/roles/:slug', h(async (req, res) => {
 }));
 
 adminGlobal.delete('/users/:id/roles/:slug', h(async (req, res) => {
-  const id = parse(z.string().uuid(), req.params.id);
+  const id = parse(z.guid(), req.params.id);
   const sp = await query('SELECT id FROM spaces WHERE slug = $1', [req.params.slug]);
   if (!sp.rows[0]) throw notFound('Espacio no encontrado');
   await query('DELETE FROM user_space_roles WHERE user_id = $1 AND space_id = $2', [id, sp.rows[0].id]);

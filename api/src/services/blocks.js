@@ -5,7 +5,7 @@
 import { z } from 'zod';
 
 const id = z.string().min(1).max(40);
-const uuid = z.string().uuid();
+const uuid = z.guid();
 
 // Solo http(s), mailto, rutas internas y anclas. Nada de javascript:, data:, etc.
 export const href = z

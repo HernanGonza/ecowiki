@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const slug = z.string().trim().min(1).max(80).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Solo minúsculas, números y guiones');
-export const uuid = z.string().uuid();
+export const uuid = z.guid();
 export const acceso = z.enum(['general', 'restringido']);
 export const prioridad = z.enum(['alta', 'media', 'baja']);
 export const rol = z.enum(['general', 'admin_espacio']);

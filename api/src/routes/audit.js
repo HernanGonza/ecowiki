@@ -7,7 +7,7 @@ export const auditRouter = Router();
 
 const q = z.object({
   space: z.string().trim().max(80).optional(),
-  usuario: z.string().uuid().optional(),
+  usuario: z.guid().optional(),
   accion: z.string().trim().max(60).optional(),
   desde: z.coerce.date().optional(),
   hasta: z.coerce.date().optional(),

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { query } from '../db.js';
 import { h, parse, notFound } from '../http.js';
 import { resolveSpaceRead } from '../auth/access.js';
+import { esUrlPublica } from '../services/url-publica.js';
 
 export const systemsRouter = Router();
 
@@ -28,14 +29,14 @@ systemsRouter.get('/status', h(async (req, res) => {
       ORDER BY (s.space_id IS NULL) DESC, s.orden, s.nombre`,
     space.slug === 'ministerio' ? [] : [space.id],
   );
-  // Sin sesión no se exponen datos de infraestructura (IP, puerto, VM).
-  res.json(req.user ? rows : rows.map(({ ip, puerto, vm, ...pub }) => pub));
+  // Sin sesión no se exponen datos de infraestructura (IP, puerto, VM ni direcciones internas).
+  res.json(req.user ? rows : rows.map(({ ip, puerto, vm, url, ...pub }) => ({ ...pub, url: esUrlPublica(url) ? url : null })));
 }));
 
 const historySchema = z.object({ horas: z.coerce.number().int().min(1).max(720).default(24) });
 
 systemsRouter.get('/:id/history', h(async (req, res) => {
-  const id = parse(z.string().uuid(), req.params.id);
+  const id = parse(z.guid(), req.params.id);
   const { horas } = parse(historySchema, req.query);
   const sys = await query('SELECT s.id, sp.slug AS space_slug FROM systems s LEFT JOIN spaces sp ON sp.id = s.space_id WHERE s.id = $1', [id]);
   if (!sys.rows[0]) throw notFound();
