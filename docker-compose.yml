@@ -1,7 +1,15 @@
 name: ecowiki
 
+# Tope de los registros de cada contenedor (3 archivos de 10 MB): no llenan el disco del servidor.
+x-registros: &registros
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   db:
+    logging: *registros
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
@@ -19,6 +27,7 @@ services:
       retries: 10
 
   api:
+    logging: *registros
     build:
       context: .
       dockerfile: api/Dockerfile
@@ -61,6 +70,7 @@ services:
       start_period: 40s
 
   web:
+    logging: *registros
     build:
       context: ./web
       args:
