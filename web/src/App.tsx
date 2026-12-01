@@ -42,7 +42,7 @@ export default function App() {
           <Route path="/cambiar-password" element={<CambiarPassword />} />
           <Route path="/auditoria" element={<SoloAdmins><Auditoria /></SoloAdmins>} />
 
-          <Route path="/admin" element={<SoloAdmins><AdminHome /></SoloAdmins>} />
+          <Route path="/admin" element={<SoloAdminGlobal><AdminHome /></SoloAdminGlobal>} />
           <Route path="/admin/espacios" element={<SoloAdminGlobal><AdminEspacios /></SoloAdminGlobal>} />
           <Route path="/admin/usuarios" element={<SoloAdminGlobal><AdminUsuarios /></SoloAdminGlobal>} />
           <Route path="/admin/:espacio" element={<RequireSpaceRole min="admin_espacio" />}>

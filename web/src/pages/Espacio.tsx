@@ -1,5 +1,6 @@
 import { Link, useOutletContext, useParams } from 'react-router-dom';
-import { Activity, ArrowRight, FileText, FolderTree, Megaphone } from 'lucide-react';
+import { Activity, ArrowRight, FileText, FolderTree, Megaphone, Pencil } from 'lucide-react';
+import { esAdmin, useAuth } from '@/auth/AuthContext';
 import { api, q } from '@/api/client';
 import type { Announcement, SectionNode } from '@/api/types';
 import { useAsync } from '@/lib';
@@ -19,6 +20,7 @@ const contar = (nodes: SectionNode[]): { secciones: number; paginas: number } =>
 export function Espacio() {
   const { space, tree } = useOutletContext<SpaceCtx>();
   const { espacio = '' } = useParams();
+  const { rolEn } = useAuth();
   const anuncios = useAsync(() => api.get<Announcement[]>(`/announcements${q({ space: espacio, limit: 5 })}`), [espacio]);
   const n = contar(tree);
 
@@ -32,6 +34,7 @@ export function Espacio() {
           <span className="inline-flex items-center gap-2"><FolderTree className="size-4 text-verde-200" /><strong className="text-lg">{n.secciones}</strong> secciones</span>
           <span className="inline-flex items-center gap-2"><FileText className="size-4 text-verde-200" /><strong className="text-lg">{n.paginas}</strong> páginas</span>
           <span className="ml-auto flex gap-2">
+            {esAdmin(rolEn(espacio ?? ''))  && <Button asChild size="sm" className="bg-white text-verde-900 shadow-none hover:bg-white/90"><Link to={`/admin/${espacio}/contenido`}><Pencil />Editar espacio</Link></Button>}
             <Button asChild size="sm" className="bg-white/15 text-white shadow-none backdrop-blur hover:bg-white/25"><Link to={`/${espacio}/sistemas`}><Activity />Sistemas</Link></Button>
             <Button asChild size="sm" className="bg-white/15 text-white shadow-none backdrop-blur hover:bg-white/25"><Link to={`/${espacio}/anuncios`}><Megaphone />Anuncios</Link></Button>
           </span>

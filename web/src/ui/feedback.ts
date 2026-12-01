@@ -58,12 +58,13 @@ export async function confirmar({ titulo, texto, confirmar = 'Confirmar', cancel
 export const confirmarBorrado = (que: string, detalle?: string) =>
   confirmar({ titulo: `¿Borrar ${que}?`, texto: detalle ?? 'Esta acción no se puede deshacer.', confirmar: 'Sí, borrar', peligro: true });
 
-export async function pedirTexto(opts: { titulo: string; texto?: string; etiqueta?: string; tipo?: 'text' | 'password'; minimo?: number; confirmar?: string }): Promise<string | null> {
+export async function pedirTexto(opts: { titulo: string; texto?: string; etiqueta?: string; tipo?: 'text' | 'password'; minimo?: number; confirmar?: string; valor?: string }): Promise<string | null> {
   const r = await base.fire({
     title: opts.titulo,
     text: opts.texto,
     input: opts.tipo ?? 'text',
     inputLabel: opts.etiqueta,
+    inputValue: opts.valor,
     inputAttributes: { autocomplete: 'off', autocapitalize: 'off' },
     showCancelButton: true,
     confirmButtonText: opts.confirmar ?? 'Aceptar',

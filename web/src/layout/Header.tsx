@@ -46,7 +46,7 @@ export function Header() {
               <kbd className="hidden rounded-md border bg-muted px-1.5 py-0.5 text-[0.65rem] font-semibold sm:block">Ctrl K</kbd>
               <span className="sm:hidden size-6" />
             </button>
-          {me && esAdminDeAlgo && (
+          {me?.es_admin_global && (
             <Button asChild variant="ghost" size="sm" className="hidden lg:inline-flex"><Link to="/admin"><Shield />Administración</Link></Button>
           )}
           <ThemeToggle />
@@ -63,7 +63,7 @@ export function Header() {
               <DropdownContent>
                 <DropdownLabel>{me.nombre}<span className="block font-normal">{me.email}</span></DropdownLabel>
                 <DropdownSeparator />
-                {esAdminDeAlgo && <DropdownItem onSelect={() => nav('/admin')}><Shield />Administración</DropdownItem>}
+                {me?.es_admin_global && <DropdownItem onSelect={() => nav('/admin')}><Shield />Administración</DropdownItem>}
                 {esAdminDeAlgo && <DropdownItem onSelect={() => nav('/auditoria')}><History />Auditoría</DropdownItem>}
                 {me.login_local && <DropdownItem onSelect={() => nav('/cambiar-password')}><KeyRound />Cambiar contraseña</DropdownItem>}
                 <DropdownSeparator />

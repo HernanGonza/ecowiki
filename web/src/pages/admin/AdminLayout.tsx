@@ -17,8 +17,10 @@ export function AdminLayout() {
   ];
   return (
     <PageEnter className="mx-auto w-full max-w-[96rem] px-4 py-8 sm:px-6">
-      <Breadcrumbs items={[{ to: '/admin', label: 'Administración' }, ...(nombre ? [{ label: nombre }] : [])]} />
-      <PageHeader icon={<Shield />} title={nombre ?? 'Administración'} />
+      <Breadcrumbs items={me?.es_admin_global
+        ? [{ to: '/admin', label: 'Administración' }, ...(nombre ? [{ label: nombre }] : [])]
+        : [{ to: `/${espacio}`, label: nombre ?? 'Espacio' }, { label: 'Editar' }]} />
+      <PageHeader icon={<Shield />} title={me?.es_admin_global ? (nombre ?? 'Administración') : `Editar ${nombre ?? 'espacio'}`} />
       {espacio && (
         <div className="mb-7 inline-flex max-w-full flex-wrap gap-1 rounded-full bg-muted p-1" role="tablist">
           {tabs.map((t) => (

@@ -164,7 +164,7 @@ function Palette() {
                             <Megaphone />Anuncios · {espacio.nombre}
                           </Command.Item>
                         ))}
-                        {esAdminDeAlgo && <Command.Item value="administracion admin" onSelect={() => ir('/admin')} className={itemCls}><Shield />Administración</Command.Item>}
+                        {me?.es_admin_global && <Command.Item value="administracion admin" onSelect={() => ir('/admin')} className={itemCls}><Shield />Administración</Command.Item>}
                         {esAdminDeAlgo && <Command.Item value="auditoria registro" onSelect={() => ir('/auditoria')} className={itemCls}><History />Auditoría</Command.Item>}
                         <Command.Item value="cambiar tema modo oscuro claro" onSelect={() => { alternar(); setOpen(false); }} className={itemCls}>
                           {oscuro ? <Sun /> : <Moon />}{oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
