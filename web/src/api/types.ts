@@ -26,6 +26,7 @@ export interface Space {
 
 export interface AdminSpace extends Omit<Space, 'rol'> {
   activo: boolean;
+  privado: boolean;
 }
 
 export interface SectionNode {

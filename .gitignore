@@ -11,3 +11,4 @@ dist/
 
 # base de desarrollo embebida (npm run dev)
 .dev/
+eco/

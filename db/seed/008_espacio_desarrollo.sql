@@ -1,7 +1,7 @@
--- Espacio transversal de Desarrollo: documentación de la plantilla visual ECO.
+-- Espacio PRIVADO del equipo de desarrollo (no se lista ni se lee sin rol en él): documentación de la plantilla visual ECO.
 -- Revisar el texto con quien mantiene la plantilla; el zip se adjunta a mano en "Instalación".
-INSERT INTO spaces (slug, nombre, subtitulo, descripcion, activo, orden) VALUES
-  ('desarrollo', 'Desarrollo y Sistemas', NULL, 'Documentación técnica transversal: plantilla visual, guías y estándares de los sistemas del Ministerio.', true, 5);
+INSERT INTO spaces (slug, nombre, subtitulo, descripcion, activo, orden, privado) VALUES
+  ('desarrollo', 'Desarrollo y Sistemas', NULL, 'Documentación técnica del equipo de desarrollo: plantilla visual, guías y estándares. Espacio privado.', true, 5, true);
 
 INSERT INTO sections (space_id, slug, titulo, padre_id, orden, icono, acceso)
 SELECT s.id, 'plantilla-visual', 'Plantilla visual', NULL, 10, '🎨', 'general'
@@ -21,8 +21,8 @@ Es independiente del framework: son archivos CSS y JavaScript sin dependencias. 
 
 ## Dónde está
 
-- **Guía de estilos y componentes (interactiva):** `/eco/` — cada componente tiene su vista previa y el código JavaScript para copiar.
-- **Descarga del kit completo:** `plantilla-eco.zip`, adjunto en la página *Instalación*.
+- **Guía de estilos y componentes (interactiva):** [abrir la guía](/eco/) — cada componente tiene su vista previa y el código JavaScript para copiar. Está dentro de la wiki y solo la ve quien tiene acceso a este espacio.
+- **Descarga del kit completo:** [plantilla-eco.zip](/eco/plantilla-eco.zip).
 
 ## Qué incluye
 
@@ -34,7 +34,7 @@ Es independiente del framework: son archivos CSS y JavaScript sin dependencias. 
 Ver las páginas siguientes: *Instalación*, *Cómo usar los componentes*, *Pantallas*, *Tema claro y oscuro*, *Agregar o cambiar un componente* y *Usarla con IA*.$md$),
     ('instalacion', 'Instalación', $md$# Instalación
 
-1. Descargar `plantilla-eco.zip` (adjunto al final de esta página) y descomprimirlo.
+1. Descargar [plantilla-eco.zip](/eco/plantilla-eco.zip) y descomprimirlo.
 2. Copiar la carpeta `plantilla-eco` al proyecto como `eco/` (o servirla en `/eco/`).
 3. En el `<head>` de cada página:
 
@@ -55,9 +55,16 @@ Ver las páginas siguientes: *Instalación*, *Cómo usar los componentes*, *Pant
 
 Si el proyecto no está en la raíz, cambiar `/eco/` por la ruta real y definir `window.ECO_RUTA_ASSETS` con la ruta de `assets`.
 
-## Servirla en la VM
+## Dónde está publicada
 
-Agregar una ruta estática `/eco/` que apunte a la carpeta del kit (en Caddy: `handle_path /eco/* { root * /srv/eco; file_server }`). Así todos los sistemas usan la misma copia y un cambio de marca se actualiza en todos a la vez.$md$),
+La guía y el zip están dentro de la wiki, en `/eco/` (acceso solo con sesión y rol en este espacio). El zip se descarga de [plantilla-eco.zip](/eco/plantilla-eco.zip).
+
+Los demás sistemas **no** cargan la plantilla desde la wiki: cada uno lleva su copia (paso 2), así que no dependen de que la wiki esté en línea.
+
+## Actualizar la plantilla publicada
+
+En la VM de la wiki, copiar la carpeta nueva (y el zip) a `~/EcoWiki/eco/`. Es contenido estático: no hace falta reiniciar nada.
+$md$),
     ('componentes', 'Cómo usar los componentes', $md$# Cómo usar los componentes
 
 Cada componente es una función de `Eco.ui` que devuelve el HTML. Se inserta con `Eco.ui.montar`:

@@ -12,7 +12,7 @@ import { slug as slugS, rol as rolS, optText } from '../schemas.js';
 export const adminGlobal = Router();
 adminGlobal.use(requireGlobalAdmin);
 
-const RESERVED = ['ministerio', 'login', 'admin', 'auditoria', 'cambiar-password', 'api'];
+const RESERVED = ['ministerio', 'login', 'admin', 'auditoria', 'cambiar-password', 'api', 'eco', 'sso'];
 
 // ───────── Espacios ─────────
 const spaceBase = {
@@ -21,18 +21,20 @@ const spaceBase = {
   descripcion: optText(2000),
   orden: z.number().int().min(-10000).max(10000),
   activo: z.boolean(),
+  privado: z.boolean(),
 };
 const createSpace = z.object({
   slug: slugS.refine((s) => !RESERVED.includes(s), 'Slug reservado'),
   ...spaceBase,
   orden: spaceBase.orden.default(0),
   activo: spaceBase.activo.default(true),
+  privado: spaceBase.privado.default(false),
 });
 const patchSpace = z.object(spaceBase).partial();
 
 adminGlobal.get('/spaces', h(async (_req, res) => {
   const { rows } = await query(
-    `SELECT id, slug, nombre, subtitulo, descripcion, activo, orden, created_at FROM spaces ORDER BY orden, nombre`,
+    `SELECT id, slug, nombre, subtitulo, descripcion, activo, privado, orden, created_at FROM spaces ORDER BY orden, nombre`,
   );
   res.json(rows);
 }));
@@ -40,9 +42,9 @@ adminGlobal.get('/spaces', h(async (_req, res) => {
 adminGlobal.post('/spaces', h(async (req, res) => {
   const b = parse(createSpace, req.body);
   const { rows } = await query(
-    `INSERT INTO spaces (slug, nombre, subtitulo, descripcion, orden, activo)
-     VALUES ($1,$2,$3,$4,$5,$6) RETURNING *`,
-    [b.slug, b.nombre, b.subtitulo ?? null, b.descripcion ?? null, b.orden, b.activo],
+    `INSERT INTO spaces (slug, nombre, subtitulo, descripcion, orden, activo, privado)
+     VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING *`,
+    [b.slug, b.nombre, b.subtitulo ?? null, b.descripcion ?? null, b.orden, b.activo, b.privado],
   );
   await audit(req, 'crear_espacio', 'espacio', rows[0].id, rows[0].id);
   res.status(201).json(rows[0]);
@@ -53,10 +55,11 @@ adminGlobal.patch('/spaces/:slug', h(async (req, res) => {
   const cur = await query('SELECT * FROM spaces WHERE slug = $1', [req.params.slug]);
   if (!cur.rows[0]) throw notFound();
   if (cur.rows[0].slug === 'ministerio' && b.activo === false) throw badRequest('El espacio ministerio no se puede desactivar');
+  if (cur.rows[0].slug === 'ministerio' && b.privado) throw badRequest('El espacio ministerio no puede ser privado');
   const m = { ...cur.rows[0], ...b };
   const { rows } = await query(
-    `UPDATE spaces SET nombre=$2, subtitulo=$3, descripcion=$4, orden=$5, activo=$6 WHERE id=$1 RETURNING *`,
-    [m.id, m.nombre, m.subtitulo, m.descripcion, m.orden, m.activo],
+    `UPDATE spaces SET nombre=$2, subtitulo=$3, descripcion=$4, orden=$5, activo=$6, privado=$7 WHERE id=$1 RETURNING *`,
+    [m.id, m.nombre, m.subtitulo, m.descripcion, m.orden, m.activo, m.privado],
   );
   await audit(req, 'editar_espacio', 'espacio', m.id, m.id);
   res.json(rows[0]);

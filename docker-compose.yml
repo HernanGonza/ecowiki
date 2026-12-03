@@ -76,6 +76,9 @@ services:
       args:
         VITE_BASE: ${WIKI_BASE_PATH:-/}
     restart: unless-stopped
+    volumes:
+      # Plantilla visual ECO (carpeta plantilla-eco descomprimida). Se actualiza copiando archivos, sin reconstruir.
+      - ./eco:/usr/share/nginx/eco:ro
     depends_on:
       api:
         condition: service_healthy

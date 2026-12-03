@@ -65,15 +65,20 @@ export function requireSpaceRole(min, { noMinisterio = false } = {}) {
  */
 export async function resolveSpaceRead(user, slug) {
   const { rows } = await query(
-    'SELECT id, slug, nombre, subtitulo, descripcion, activo, orden FROM spaces WHERE slug = $1',
+    'SELECT id, slug, nombre, subtitulo, descripcion, activo, orden, privado FROM spaces WHERE slug = $1',
     [slug],
   );
   const space = rows[0];
   if (!space) throw notFound('Espacio no encontrado');
   if (user?.es_admin_global) return { space, rol: 'admin_global' };
   if (!space.activo) throw notFound('Espacio no encontrado');
-  if (!user) return { space, rol: 'publico' };
+  // Espacio privado: sin sesión o sin rol en él, "no existe".
+  if (!user) {
+    if (space.privado) throw notFound('Espacio no encontrado');
+    return { space, rol: 'publico' };
+  }
   if (space.slug === 'ministerio') return { space, rol: 'general' };
   const r = await query('SELECT rol FROM user_space_roles WHERE user_id = $1 AND space_id = $2', [user.id, space.id]);
+  if (space.privado && !r.rows[0]) throw notFound('Espacio no encontrado');
   return { space, rol: r.rows[0]?.rol ?? 'publico' };
 }

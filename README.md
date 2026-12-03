@@ -77,6 +77,17 @@ ni los datos de infraestructura de los sistemas (IP, puerto, VM). Todo lo que es
 **Ingreso único:** ver la sección «Ingreso único desde el portal» más abajo. El login con contraseña sigue como respaldo
 y `PORTAL_URL` (opcional) agrega el botón "Ingresar con el portal del Ministerio" en `/login`.
 
+## Espacios privados y plantilla visual (`/eco/`)
+
+Un espacio **privado** (Administración → Espacios → *Hacer privado*, o `privado = true`) no se lista ni se puede leer sin un rol
+en él: para el resto, incluso sin sesión, responde 404 como si no existiera. El administrador global lo ve siempre.
+`db/seed/008_espacio_desarrollo.sql` crea así el espacio **Desarrollo y Sistemas** (`desarrollo`) con la documentación de la plantilla visual.
+
+La guía interactiva y el zip de la plantilla se sirven dentro de la wiki en `/eco/`, solo para quien tiene acceso a `desarrollo`
+(nginx consulta a `GET /api/spaces/desarrollo/acceso` con la sesión; sin acceso redirige a `/login`). Los archivos vienen del
+volumen `./eco` (en `docker-compose.yml`), que se llena copiando la carpeta `plantilla-eco` y `plantilla-eco.zip`; no hace falta reconstruir.
+`eco` es un slug reservado.
+
 ## Ingreso único desde el portal
 
 Reemplaza al SSO anterior (HS256 con secreto compartido, ya eliminado: no existe `POST /api/auth/sso` ni `PORTAL_JWT_*`).

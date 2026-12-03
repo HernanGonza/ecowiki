@@ -202,6 +202,11 @@ async function main() {
   }
   const sSpaces = await sin.get('/spaces');
   check('/api/spaces lista los espacios activos con rol publico para el usuario sin rol', sSpaces.data?.some((s) => s.slug === OT && s.rol === 'publico') && sSpaces.data?.find((s) => s.slug === 'ministerio')?.rol === 'general');
+  // Espacio privado (seed 008): no se lista ni se lee sin rol en él; el admin global sí.
+  const priv = 'desarrollo';
+  check('privado: anónimo = 404 y no figura en la lista', (await anon.get(`/spaces/${priv}`)).status === 404 && !(await anon.get('/spaces')).data?.some((x) => x.slug === priv));
+  check('privado: usuario sin rol = 404 y no figura en la lista', (await sin.get(`/spaces/${priv}/sections`)).status === 404 && !sSpaces.data?.some((x) => x.slug === priv));
+  check('privado: /acceso = 401 sin rol y 204 para el admin global', (await sin.get(`/spaces/${priv}/acceso`)).status === 401 && (await admin.get(`/spaces/${priv}/acceso`)).status === 204);
   const anonSys = await anon.get(`/systems/status?space=${OT}`);
   check('anónimo: los sistemas no exponen ip/puerto/vm', (anonSys.data ?? []).every((x) => !('ip' in x) && !('puerto' in x) && !('vm' in x)));
   check('espacio inexistente = 404', (await anon.get(`/spaces/no-existe-${stamp}`)).status === 404);

@@ -47,9 +47,10 @@ export function AdminEspacios() {
               <TR key={s.id}>
                 <TD className="font-semibold">{s.nombre}</TD>
                 <TD><code className="rounded bg-muted px-1.5 py-0.5 text-xs">{s.slug}</code></TD>
-                <TD><Badge variant={s.activo ? 'ok' : 'default'}>{s.activo ? 'Activo' : 'Inactivo'}</Badge></TD>
+                <TD><Badge variant={s.activo ? 'ok' : 'default'}>{s.activo ? 'Activo' : 'Inactivo'}</Badge> {s.privado && <Badge variant="default">Privado</Badge>}</TD>
                 <TD>
                   <div className="flex justify-end gap-1.5">
+                    {s.slug !== 'ministerio' && <Button size="sm" variant="outline" onClick={() => run(() => api.patch(`/admin/spaces/${s.slug}`, { privado: !s.privado }), s.privado ? 'Espacio público' : 'Espacio privado')}>{s.privado ? 'Hacer público' : 'Hacer privado'}</Button>}
                     {s.slug !== 'ministerio' && <Button size="sm" variant="outline" onClick={() => run(() => api.patch(`/admin/spaces/${s.slug}`, { activo: !s.activo }), s.activo ? 'Espacio desactivado' : 'Espacio activado')}>{s.activo ? 'Desactivar' : 'Activar'}</Button>}
                     {s.slug !== 'ministerio' && (
                       <Button size="sm" variant="soft" onClick={async () => { if (await confirmarBorrado(`el espacio "${s.nombre}"`, 'Solo es posible si está vacío.')) void run(() => api.del(`/admin/spaces/${s.slug}`), 'Espacio borrado'); }}><Trash2 />Borrar</Button>

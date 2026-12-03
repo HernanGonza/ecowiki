@@ -19,11 +19,20 @@ spacesRouter.get('/', h(async (req, res) => {
                  ELSE COALESCE(r.rol::text, 'publico') END AS rol
        FROM spaces s
        LEFT JOIN user_space_roles r ON r.space_id = s.id AND r.user_id = $2
-      WHERE s.activo ORDER BY s.orden, s.nombre`,
+      WHERE s.activo AND (NOT s.privado OR $1::boolean OR r.rol IS NOT NULL)
+      ORDER BY s.orden, s.nombre`,
     [Boolean(u?.es_admin_global), u?.id ?? null],
   );
   res.json(rows);
 }));
+
+/** Para que nginx proteja archivos estáticos de un espacio (auth_request): 204 si el usuario puede leerlo, 401 si no. */
+spacesRouter.get('/:slug/acceso', async (req, res) => {
+  try {
+    const { rol } = await resolveSpaceRead(req.user, req.params.slug);
+    res.status(rol === 'publico' ? 401 : 204).end();
+  } catch { res.status(401).end(); }
+});
 
 spacesRouter.get('/:slug', h(async (req, res) => {
   const { space, rol } = await resolveSpaceRead(req.user, req.params.slug);
