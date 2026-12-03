@@ -25,7 +25,7 @@ export function Auditoria() {
   const espacios = (me?.spaces ?? []).filter((s) => s.rol !== 'general');
 
   return (
-    <PageEnter className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
+    <PageEnter className="w-full px-4 py-8 sm:px-6">
       <PageHeader icon={<History />} title="Auditoría" description="Registro de acciones sobre la plataforma." />
       <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:max-w-2xl">
         <Field label="Espacio">{(id) => (

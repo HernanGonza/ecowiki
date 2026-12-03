@@ -9,7 +9,6 @@ import { Cargando, NoEncontrado } from '@/components/Estados';
 import { Sheet } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Sidebar } from './Sidebar';
-import { Footer, useFooterPropio } from './Footer';
 
 export interface SpaceCtx {
   space: Space;
@@ -25,7 +24,6 @@ export function SpaceLayout() {
   const { espacio = '' } = useParams();
   const sp = useAsync(() => api.get<Space>(`/spaces/${espacio}`), [espacio]);
   const tree = useAsync(() => api.get<SectionNode[]>(`/spaces/${espacio}/sections`), [espacio]);
-  useFooterPropio();
   const [menu, setMenu] = useState(false);
   const [colapsado, setColapsado] = useState(leer);
 
@@ -45,11 +43,11 @@ export function SpaceLayout() {
   }, [alternar]);
 
   if (sp.loading || tree.loading) return <main className="mx-auto w-full max-w-5xl px-6 py-10"><Cargando /></main>;
-  if (!sp.data || !tree.data) return <><NoEncontrado /><Footer /></>;
+  if (!sp.data || !tree.data) return <NoEncontrado />;
 
   const ctx: SpaceCtx = { space: sp.data, tree: tree.data, reloadTree: tree.reload };
   return (
-    <div className="mx-auto flex w-full max-w-[90rem] flex-1 items-start gap-2 px-4 sm:px-6">
+    <div className="flex w-full flex-1 items-start gap-2 pl-2 pr-4 sm:pr-6">
       <motion.aside
         initial={false}
         animate={{ width: colapsado ? 64 : 288 }}
@@ -68,12 +66,11 @@ export function SpaceLayout() {
       <Sheet open={menu} onOpenChange={setMenu} side="left" title={sp.data.nombre} description="Navegación del espacio">
         <Sidebar tree={tree.data} nombre="Secciones" onNavigate={() => setMenu(false)} />
       </Sheet>
-      <div className="flex min-h-[calc(100dvh-4rem)] min-w-0 flex-1 flex-col pt-6 lg:pl-4">
+      <div className="flex min-w-0 flex-1 flex-col pt-6 lg:pl-4">
         <main className="flex-1">
           <Button variant="outline" size="sm" className="mb-4 lg:hidden" onClick={() => setMenu(true)}><Menu />Secciones</Button>
           <Outlet context={ctx} />
         </main>
-        <Footer dentro />
       </div>
     </div>
   );

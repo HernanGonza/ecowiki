@@ -20,7 +20,7 @@ export function Portada() {
   const lista = (espacios.data ?? []).filter((s) => s.slug !== 'ministerio');
 
   return (
-    <PageEnter className="mx-auto w-full max-w-7xl px-4 pb-8 pt-6 sm:px-6">
+    <PageEnter className="w-full px-4 pb-8 pt-6 sm:px-6">
       <section className="relative isolate overflow-hidden rounded-[2rem] bg-verde-700 px-7 py-12 text-white shadow-xl shadow-primary/20 sm:px-14 sm:py-16">
         <PatronFlores className="absolute inset-y-0 right-0 -z-10 w-[85%] text-white/22 [--flor-centro:#3e6c51]" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-verde-900/70 via-verde-700/10 to-transparent" />

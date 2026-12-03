@@ -30,7 +30,7 @@ export function Header() {
   const nav = useNavigate();
   return (
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-[90rem] items-center gap-2 px-4 sm:gap-3 sm:px-6">
+      <div className="flex h-16 w-full items-center gap-2 px-4 sm:gap-3 sm:px-6">
         <Link to="/" aria-label="ECOwiki, inicio" className="mr-1 rounded-xl transition hover:opacity-85">
           <Logo compacto />
         </Link>

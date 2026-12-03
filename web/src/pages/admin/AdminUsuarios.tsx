@@ -39,7 +39,7 @@ export function AdminUsuarios() {
   }
 
   return (
-    <PageEnter className="mx-auto w-full max-w-[96rem] px-4 py-8 sm:px-6">
+    <PageEnter className="w-full px-4 py-8 sm:px-6">
       <Breadcrumbs items={[{ to: '/admin', label: 'Administración' }, { label: 'Usuarios' }]} />
       <PageHeader icon={<Users />} title="Usuarios y roles" description="Altas, contraseñas temporales y roles por espacio."
         actions={<Button onClick={() => { setErr(null); setAbierto(true); }}><Plus />Nuevo usuario</Button>} />

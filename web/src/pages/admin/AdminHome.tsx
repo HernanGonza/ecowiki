@@ -24,7 +24,7 @@ export function AdminHome() {
   if (!me) return null;
   const espacios = me.spaces.filter((s) => s.rol !== 'general');
   return (
-    <PageEnter className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
+    <PageEnter className="w-full px-4 py-8 sm:px-6">
       <PageHeader title="Administración" description="Contenido, usuarios y configuración de la plataforma." />
       {me.es_admin_global && (
         <>

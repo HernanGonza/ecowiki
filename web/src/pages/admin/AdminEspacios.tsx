@@ -34,7 +34,7 @@ export function AdminEspacios() {
   }
 
   return (
-    <PageEnter className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
+    <PageEnter className="w-full px-4 py-8 sm:px-6">
       <Breadcrumbs items={[{ to: '/admin', label: 'Administración' }, { label: 'Espacios' }]} />
       <PageHeader icon={<Layers />} title="Espacios" description="Cada área del Ministerio tiene su espacio."
         actions={<Button onClick={() => { setErr(null); setAbierto(true); }}><Plus />Nuevo espacio</Button>} />

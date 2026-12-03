@@ -16,7 +16,7 @@ export function AdminLayout() {
     ...(espacio !== 'ministerio' ? [{ to: `/admin/${espacio}/credenciales`, label: 'Credenciales' }] : []),
   ];
   return (
-    <PageEnter className="mx-auto w-full max-w-[96rem] px-4 py-8 sm:px-6">
+    <PageEnter className="w-full px-4 py-8 sm:px-6">
       <Breadcrumbs items={me?.es_admin_global
         ? [{ to: '/admin', label: 'Administración' }, ...(nombre ? [{ label: nombre }] : [])]
         : [{ to: `/${espacio}`, label: nombre ?? 'Espacio' }, { label: 'Editar' }]} />
