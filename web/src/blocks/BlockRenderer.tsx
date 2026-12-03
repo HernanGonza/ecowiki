@@ -22,7 +22,10 @@ export function Runs({ runs }: { runs: Run[] }) {
         if (r.i) el = <em>{el}</em>;
         if (r.u) {
           const u = r.u;
-          el = u.startsWith('/') ? <Link to={u}>{el}</Link>
+          // Rutas que atiende el servidor (guía /eco/, /api/, /sso/): carga completa, no navegación interna de la app.
+          const delServidor = /^\/(eco|api|sso)(\/|$)/.test(u);
+          el = delServidor ? <a href={u}>{el}</a>
+            : u.startsWith('/') ? <Link to={u}>{el}</Link>
             : u.startsWith('#') ? <a href={u}>{el}</a>
             : <a href={u} target="_blank" rel="noopener noreferrer">{el}</a>;
         }

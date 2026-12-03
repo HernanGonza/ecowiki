@@ -22,6 +22,8 @@ export function MarkdownView({ source, className }: { source: string; className?
     a({ href, children }) {
       if (!href) return <span>{children}</span>;
       if (href.startsWith('#')) return <a href={href}>{children}</a>;
+      // Rutas que atiende el servidor (guía /eco/, /api/, /sso/): carga completa, no navegación interna de la app.
+      if (/^\/(eco|api|sso)(\/|$)/.test(href)) return <a href={href}>{children}</a>;
       if (EXTERNAL.test(href) || href.startsWith('//')) {
         return (
           <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1">
