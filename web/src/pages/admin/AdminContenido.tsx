@@ -38,8 +38,8 @@ function SeccionForm({ espacio, flat, editando, padreInicial, onDone }: {
   const [err, setErr] = useState<string | null>(null);
 
   const excluidos = new Set(editando ? [editando.id, ...descendants(editando)] : []);
-  // El padre no puede estar en el nivel 3 (los hijos pasarían a nivel 4).
-  const opciones = flat.filter((f) => !excluidos.has(f.node.id) && f.depth < 3);
+  // El padre no puede estar en el último nivel (4): los hijos pasarían a nivel 5.
+  const opciones = flat.filter((f) => !excluidos.has(f.node.id) && f.depth < 4);
 
   async function guardar(e: FormEvent) {
     e.preventDefault();
@@ -306,7 +306,7 @@ export function AdminContenido() {
                 {n.restringido && <Lock className="size-3.5 text-muted-foreground" />}
                 <span className="flex opacity-0 transition group-focus-within:opacity-100 group-hover:opacity-100">
                   <button title="Nueva página aquí" aria-label="Nueva página en esta sección" onClick={() => abrirPagina('nueva', n.id)} className="grid size-7 place-items-center rounded-lg hover:bg-background"><FilePlus2 className="size-3.5" /></button>
-                  {depth < 3 && <button title="Nueva subsección" aria-label="Nueva subsección" onClick={() => setFormSec({ editando: null, padre: n.id })} className="grid size-7 place-items-center rounded-lg hover:bg-background"><Plus className="size-3.5" /></button>}
+                  {depth < 4 && <button title="Nueva subsección" aria-label="Nueva subsección" onClick={() => setFormSec({ editando: null, padre: n.id })} className="grid size-7 place-items-center rounded-lg hover:bg-background"><Plus className="size-3.5" /></button>}
                   <button title="Editar sección" aria-label="Editar sección" onClick={() => setFormSec({ editando: n, padre: null })} className="grid size-7 place-items-center rounded-lg hover:bg-background"><Pencil className="size-3.5" /></button>
                   <button title="Borrar sección" aria-label="Borrar sección" onClick={() => borrarSeccion(n)} className="grid size-7 place-items-center rounded-lg text-destructive hover:bg-destructive/10"><Trash2 className="size-3.5" /></button>
                 </span>

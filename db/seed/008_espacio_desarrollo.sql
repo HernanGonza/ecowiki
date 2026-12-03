@@ -1,15 +1,20 @@
 -- Subárea "Desarrollo y Sistemas" de Proc. I.S. y Cómputos (espacio Gabinete y Áreas Centrales): biblioteca de la plantilla visual ECO.
 -- La sección es RESTRINGIDA: solo la ven los administradores del espacio (y el admin global); lo que cuelga de ella hereda la restricción.
 -- GENERADO por plantilla-eco/herramientas/generar-wiki.py: no editar a mano (se edita desde la wiki o se regenera).
-INSERT INTO sections (space_id, slug, titulo, padre_id, orden, icono, acceso)
-SELECT p.space_id, 'desarrollo-y-sistemas', 'Desarrollo y Sistemas', p.id, 20, '💻', 'restringido'
+INSERT INTO sections (space_id, slug, titulo, descripcion, padre_id, orden, icono, acceso)
+SELECT p.space_id, 'desarrollo-y-sistemas', 'Desarrollo y Sistemas', 'Documentación de los sistemas del Ministerio y de sus herramientas de desarrollo.', p.id, 20, '💻', 'restringido'
 FROM sections p JOIN spaces s ON s.id = p.space_id AND s.slug = 'gabinete-ministerial' AND p.slug = 'proc-i-s-y-computos';
 
--- Grupos de la biblioteca (tercer nivel).
+-- Una tarjeta por tema dentro de "Desarrollo y Sistemas": la primera es la plantilla visual (cada sistema tendrá la suya).
+INSERT INTO sections (space_id, slug, titulo, descripcion, padre_id, orden, icono, acceso)
+SELECT p.space_id, 'plantilla-visual', 'Plantilla visual', 'Estilos y biblioteca de componentes que usan todos los sistemas del Ministerio.', p.id, 10, '🎨', 'general'
+FROM sections p JOIN spaces s ON s.id = p.space_id AND s.slug = 'gabinete-ministerial' AND p.slug = 'desarrollo-y-sistemas';
+
+-- Grupos de la biblioteca (cuarto nivel).
 INSERT INTO sections (space_id, slug, titulo, padre_id, orden, icono, acceso)
 SELECT p.space_id, v.slug, v.titulo, p.id, v.orden, v.icono, 'general'
 FROM sections p
-JOIN spaces s ON s.id = p.space_id AND s.slug = 'gabinete-ministerial' AND p.slug = 'desarrollo-y-sistemas'
+JOIN spaces s ON s.id = p.space_id AND s.slug = 'gabinete-ministerial' AND p.slug = 'plantilla-visual'
 JOIN (VALUES
   ('pv-empezar', 'Empezar', 10, '🚀'),
   ('pv-fundamentos', 'Fundamentos', 20, '🎨'),
@@ -25,14 +30,14 @@ JOIN (VALUES
   ('pv-estructura-de-pagina', 'Estructura de página', 120, '🏗️')
 ) AS v(slug, titulo, orden, icono) ON true;
 
--- Páginas: la portada cuelga de "Desarrollo y Sistemas"; el resto, de cada grupo.
+-- Páginas: la portada cuelga de "Plantilla visual"; el resto, de cada grupo.
 WITH nuevas AS (
   INSERT INTO pages (section_id, slug, titulo, contenido_md, acceso, version)
   SELECT sec.id, v.slug, v.titulo, v.md, 'general', 1
   FROM sections sec
   JOIN spaces sp ON sp.id = sec.space_id AND sp.slug = 'gabinete-ministerial'
   JOIN (VALUES
-    ('desarrollo-y-sistemas', 'indice', 'Qué es la plantilla visual ECO', $md$Kit de estilos y **biblioteca de componentes** que usan todos los sistemas del Ministerio (ECOclaves, Soporte, Wiki, Portal, ECOtrámites…). Sirve para que cualquier sistema nuevo se vea y se comporte igual: misma marca, mismos colores (claro y oscuro), misma tipografía y los mismos componentes.
+    ('plantilla-visual', 'indice', 'Qué es la plantilla visual ECO', $md$Kit de estilos y **biblioteca de componentes** que usan todos los sistemas del Ministerio (ECOclaves, Soporte, Wiki, Portal, ECOtrámites…). Sirve para que cualquier sistema nuevo se vea y se comporte igual: misma marca, mismos colores (claro y oscuro), misma tipografía y los mismos componentes.
 
 Es independiente del framework: son archivos CSS y JavaScript sin dependencias. Funciona con HTML simple, React, Vue, Laravel, Django, Mantine o Tailwind.
 

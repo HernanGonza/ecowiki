@@ -1,6 +1,6 @@
 // Lógica pura del árbol de secciones (testeable sin base de datos).
 
-export const MAX_DEPTH = 3;
+export const MAX_DEPTH = 4;
 
 /** Indexa secciones por id y calcula `restringido_efectivo` (propio o heredado) y `depth`. */
 export function indexSections(sections) {

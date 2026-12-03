@@ -33,7 +33,7 @@ adminContent.post('/sections', h(async (req, res) => {
   const b = parse(sectionBody.partial({ descripcion: true, padre_id: true, orden: true, icono: true, acceso: true }), req.body);
   const idx = await loadIndex(req.space.id);
   if (b.padre_id && !idx.has(b.padre_id)) throw badRequest('La sección padre no existe en este espacio');
-  if (!canReparent(idx, null, b.padre_id ?? null)) throw badRequest('Se admiten hasta tres niveles de secciones');
+  if (!canReparent(idx, null, b.padre_id ?? null)) throw badRequest('Se admiten hasta cuatro niveles de secciones');
   const { rows } = await query(
     `INSERT INTO sections (space_id, slug, titulo, descripcion, padre_id, orden, icono, acceso)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`,
@@ -52,7 +52,7 @@ adminContent.patch('/sections/:id', h(async (req, res) => {
   const m = { ...cur.rows[0], ...b };
   if ('padre_id' in b) {
     if (b.padre_id && !idx.has(b.padre_id)) throw badRequest('La sección padre no existe en este espacio');
-    if (!canReparent(idx, id, b.padre_id ?? null)) throw badRequest('Movimiento inválido: ciclo o más de tres niveles');
+    if (!canReparent(idx, id, b.padre_id ?? null)) throw badRequest('Movimiento inválido: ciclo o más de cuatro niveles');
   }
   const { rows } = await query(
     `UPDATE sections SET slug=$3, titulo=$4, descripcion=$5, padre_id=$6, orden=$7, icono=$8, acceso=$9
