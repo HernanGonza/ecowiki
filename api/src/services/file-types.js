@@ -31,6 +31,7 @@ export const TIPOS = {
   odp: { mime: 'application/vnd.oasis.opendocument.presentation', ok: zip },
   txt: { mime: 'text/plain; charset=utf-8', ok: textoPlano },
   csv: { mime: 'text/csv; charset=utf-8', ok: textoPlano },
+  zip: { mime: 'application/zip', ok: zip },
 };
 export const EXTENSIONES = Object.keys(TIPOS);
 

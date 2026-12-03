@@ -3,7 +3,7 @@
 import { API_URL } from '../lib';
 const MB = 1024 * 1024;
 const IMAGENES = ['png', 'jpg', 'jpeg', 'gif', 'webp'];
-const DOCS = ['pdf', 'docx', 'xlsx', 'pptx', 'odt', 'ods', 'odp', 'txt', 'csv'];
+const DOCS = ['pdf', 'docx', 'xlsx', 'pptx', 'odt', 'ods', 'odp', 'txt', 'csv', 'zip'];
 export const ACCEPT = [...IMAGENES, ...DOCS].map((e) => `.${e}`).join(',');
 export const ACCEPT_IMAGEN = IMAGENES.map((e) => `.${e}`).join(',');
 

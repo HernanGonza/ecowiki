@@ -13,6 +13,7 @@ test('acepta archivos cuyo contenido coincide con la extensión', () => {
   assert.equal(validarArchivo('a.pdf', pdf).mime, 'application/pdf');
   assert.equal(validarArchivo('a.docx', zip).imagen, false);
   assert.equal(validarArchivo('datos.csv', Buffer.from('a,b\n1,2\n')).mime, 'text/csv; charset=utf-8');
+  assert.equal(validarArchivo('kit.zip', Buffer.from([0x50, 0x4b, 0x03, 0x04, 0])).mime, 'application/zip');
 });
 
 test('rechaza extensión y contenido que no coinciden (p. ej. un ejecutable renombrado)', () => {
