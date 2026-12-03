@@ -77,16 +77,20 @@ ni los datos de infraestructura de los sistemas (IP, puerto, VM). Todo lo que es
 **Ingreso único:** ver la sección «Ingreso único desde el portal» más abajo. El login con contraseña sigue como respaldo
 y `PORTAL_URL` (opcional) agrega el botón "Ingresar con el portal del Ministerio" en `/login`.
 
-## Espacios privados y plantilla visual (`/eco/`)
+## Plantilla visual (`/eco/`) y subárea restringida
 
-Un espacio **privado** (Administración → Espacios → *Hacer privado*, o `privado = true`) no se lista ni se puede leer sin un rol
-en él: para el resto, incluso sin sesión, responde 404 como si no existiera. El administrador global lo ve siempre.
-`db/seed/008_espacio_desarrollo.sql` crea así el espacio **Desarrollo y Sistemas** (`desarrollo`) con la documentación de la plantilla visual.
+La biblioteca de la plantilla visual vive como una subárea **restringida** dentro de *Proc. I.S. y Cómputos* (espacio
+`gabinete-ministerial`): *Desarrollo y Sistemas*. Solo la ven los administradores del espacio y los globales; lo que cuelga
+de ella hereda la restricción (`db/seed/008_espacio_desarrollo.sql`, generado por `plantilla-eco/herramientas/generar-wiki.py`).
+Cada componente es una página con capturas, código para copiar y funciones.
 
-La guía interactiva y el zip de la plantilla se sirven dentro de la wiki en `/eco/`, solo para quien tiene acceso a `desarrollo`
-(nginx consulta a `GET /api/spaces/desarrollo/acceso` con la sesión; sin acceso redirige a `/login`). Los archivos vienen del
-volumen `./eco` (en `docker-compose.yml`), que se llena copiando la carpeta `plantilla-eco` y `plantilla-eco.zip`; no hace falta reconstruir.
-`eco` es un slug reservado.
+Las capturas, el zip y la guía interactiva se sirven dentro de la wiki en `/eco/`, con la misma regla (nginx consulta a
+`GET /api/spaces/gabinete-ministerial/acceso` con la sesión: 204 si es administrador del espacio, si no redirige a `/login`).
+Los archivos vienen del volumen `./eco` (`docker-compose.yml`), que se llena copiando la carpeta `plantilla-eco` y
+`plantilla-eco.zip`; no hace falta reconstruir. `eco` es un slug reservado.
+
+Además existe la marca `spaces.privado` (Administración → Espacios → *Hacer privado*): un espacio privado no se lista ni se
+lee sin rol en él (404). Hoy no se usa.
 
 ## Ingreso único desde el portal
 

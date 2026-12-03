@@ -202,11 +202,13 @@ async function main() {
   }
   const sSpaces = await sin.get('/spaces');
   check('/api/spaces lista los espacios activos con rol publico para el usuario sin rol', sSpaces.data?.some((s) => s.slug === OT && s.rol === 'publico') && sSpaces.data?.find((s) => s.slug === 'ministerio')?.rol === 'general');
-  // Espacio privado (seed 008): no se lista ni se lee sin rol en él; el admin global sí.
-  const priv = 'desarrollo';
-  check('privado: anónimo = 404 y no figura en la lista', (await anon.get(`/spaces/${priv}`)).status === 404 && !(await anon.get('/spaces')).data?.some((x) => x.slug === priv));
-  check('privado: usuario sin rol = 404 y no figura en la lista', (await sin.get(`/spaces/${priv}/sections`)).status === 404 && !sSpaces.data?.some((x) => x.slug === priv));
-  check('privado: /acceso = 401 sin rol y 204 para el admin global', (await sin.get(`/spaces/${priv}/acceso`)).status === 401 && (await admin.get(`/spaces/${priv}/acceso`)).status === 204);
+  // Subárea restringida "Desarrollo y Sistemas" (seed 008) y control de acceso de /eco/: solo administradores del espacio.
+  const GAB = 'gabinete-ministerial';
+  const arbolAnon = flat((await anon.get(`/spaces/${GAB}/sections`)).data ?? []);
+  check('restringida: anónimo no ve "Desarrollo y Sistemas" ni sus páginas', !arbolAnon.some((n) => n.slug === 'desarrollo-y-sistemas' || n.slug === 'pv-formularios'));
+  check('restringida: usuario sin rol tampoco', !flat((await sin.get(`/spaces/${GAB}/sections`)).data ?? []).some((n) => n.slug === 'desarrollo-y-sistemas'));
+  check('restringida: el admin global la ve', flat((await admin.get(`/spaces/${GAB}/sections`)).data ?? []).some((n) => n.slug === 'desarrollo-y-sistemas'));
+  check('/acceso (nginx /eco/): 401 anónimo, 401 sin rol y 204 admin global', (await anon.get(`/spaces/${GAB}/acceso`)).status === 401 && (await sin.get(`/spaces/${GAB}/acceso`)).status === 401 && (await admin.get(`/spaces/${GAB}/acceso`)).status === 204);
   const anonSys = await anon.get(`/systems/status?space=${OT}`);
   check('anónimo: los sistemas no exponen ip/puerto/vm', (anonSys.data ?? []).every((x) => !('ip' in x) && !('puerto' in x) && !('vm' in x)));
   check('espacio inexistente = 404', (await anon.get(`/spaces/no-existe-${stamp}`)).status === 404);

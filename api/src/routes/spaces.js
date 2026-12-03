@@ -26,11 +26,12 @@ spacesRouter.get('/', h(async (req, res) => {
   res.json(rows);
 }));
 
-/** Para que nginx proteja archivos estáticos de un espacio (auth_request): 204 si el usuario puede leerlo, 401 si no. */
+/** Para que nginx proteja archivos estáticos (auth_request): 204 si el usuario es administrador del espacio (o global), 401 si no.
+ *  Es la misma regla que ve lo "restringido" de un espacio. */
 spacesRouter.get('/:slug/acceso', async (req, res) => {
   try {
     const { rol } = await resolveSpaceRead(req.user, req.params.slug);
-    res.status(rol === 'publico' ? 401 : 204).end();
+    res.status(hasRole(rol, 'admin_espacio') ? 204 : 401).end();
   } catch { res.status(401).end(); }
 });
 
