@@ -169,9 +169,13 @@ python3 herramientas/generar-wiki.py    # genera el seed de la wiki
 Antes de crear algo nuevo, buscar si ya existe un componente que sirva. Si un sistema necesita una variante, se agrega como opción del componente, no como copia.$md$),
     ('pv-fundamentos', 'marca', 'Marca (Brandbook 2024)', $md$El manual completo está incluido en el kit: [abrir el PDF](/eco/brandbook/brandbook-2024.pdf) (30 páginas). Lo que más se usa al diseñar una pantalla:
 
-## Colores de marca
+## Vista previa interactiva
 
-![Colores de marca](/eco/docs/capturas/colores-claro.png)
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=marca&h=160)
+
+## Colores de marca
 
 En código **nunca se escriben estos hexadecimales**: se usan las variables semánticas de `css/tokens.css`, que ya cambian solas en modo oscuro (ver *Colores y tema*).
 
@@ -194,6 +198,12 @@ En código **nunca se escriben estos hexadecimales**: se usan las variables sem�
 
 Páginas del Brandbook de referencia: p. 6 (marca gráfica y verde institucional), p. 8 (el rosado de la flor del Lapacho), p. 14 (usos no permitidos), p. 15 (instancias de la marca, contracción ECO).$md$),
     ('pv-fundamentos', 'tema', 'Colores y tema claro/oscuro', $md$Todos los colores son variables CSS (`css/tokens.css`) y hay un juego para cada tema. En el código se usa siempre `var(--…)`, nunca un color suelto: así los dos temas funcionan sin trabajo extra.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=colores&h=160)
 
 | Variable | Para qué | Claro | Oscuro |
 |---|---|---|---|
@@ -224,6 +234,12 @@ El tema se aplica con el atributo `data-theme="light|dark"` en `<html>` (o en cu
 Reglas de uso: verde para lo accionable, rosa como acento, amarillo solo en la barra de las tarjetas. El semáforo (verde/ámbar/rojo) solo para estados.$md$),
     ('pv-fundamentos', 'tipografia', 'Tipografía', $md$La tipografía institucional es **Oak Sans** (Light, Regular, Semibold, Bold e Italic), incluida en `fonts/` y declarada en `css/base.css`. Se usa con `font-family: var(--fuente)`.
 
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=tipografia&h=160)
+
 - Títulos en peso 700; cuerpo en 400.
 - Nada en mayúsculas sostenidas, salvo encabezados de tabla y etiquetas pequeñas.
 - Textos en **voseo** ("Ingresá", "Elegí", "Probá").
@@ -233,6 +249,12 @@ Reglas de uso: verde para lo accionable, rosa como acento, amarillo solo en la b
 - **Campos y paneles chicos:** radio `--radius` (0,9 rem).
 - **Foco visible** en todo lo accionable (anillo verde) y cursor de manito.
 - Las tarjetas de una misma grilla tienen todas el mismo tamaño.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=formas&h=160)
 
 ## Estructura de pantallas
 
@@ -248,22 +270,22 @@ Reglas de uso: verde para lo accionable, rosa como acento, amarillo solo en la b
 - Si se entra desde ECOportal, la flor reemplaza al ingreso mientras se arma la sesión.$md$),
     ('pv-fundamentos', 'iconos', 'Íconos', $md$Se usan los íconos de **Tabler Icons** (versión de contorno), incluidos en el kit en `vendor/tabler-icons`. Se escriben como `<i class="ti ti-nombre"></i>` y en los componentes basta con el nombre: `icono: 'check'`.
 
-![Íconos de uso frecuente](/eco/docs/capturas/iconos-claro.png)
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=iconos&h=160)
 
 Algunos de los más usados: `ti-home`, `ti-user`, `ti-users`, `ti-user-edit`, `ti-login`, `ti-logout`, `ti-settings`, `ti-search`, `ti-plus`, `ti-pencil`, `ti-trash`, `ti-eye`, `ti-download`, `ti-upload`, `ti-check`, `ti-x`, `ti-alert-circle`, `ti-info-circle`, `ti-bell`, `ti-calendar`, `ti-clock`, `ti-map-2`, `ti-map-pin`, `ti-file-text`, `ti-folder`, `ti-table`, `ti-chart-bar`, `ti-link`, `ti-mail`, `ti-lock`, `ti-key`, `ti-refresh`, `ti-filter`, `ti-dots-vertical`, `ti-chevron-right`, `ti-arrow-left`, `ti-sun`, `ti-moon`, `ti-flower`, `ti-leaf`, `ti-tree`, `ti-droplet`, `ti-building`, `ti-shield-check`.
 
 El catálogo completo está en [tabler.io/icons](https://tabler.io/icons). Solo existen las variantes de contorno: no hay `-filled`. En la guía interactiva, al hacer clic en un ícono se copia su clase.$md$),
     ('pv-marca-y-base', 'logo', 'Logo del sistema', $md$La flor del Lapacho (sin modificar) + el nombre. **ECO** va en verde y el resto en el color del texto. La variante compacta deja solo la flor en pantallas chicas.
 
-## Vista previa
+## Vista previa interactiva
 
-**Tema claro**
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
 
-![Logo del sistema, tema claro](/eco/docs/capturas/logo-claro.png)
-
-**Tema oscuro**
-
-![Logo del sistema, tema oscuro](/eco/docs/capturas/logo-oscuro.png)
+[Demo interactiva](/eco/index.html?solo=logo&h=160)
 
 ## Código JavaScript
 
@@ -281,18 +303,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.logo({ nombre, tamano: 'grande'|'compacto', href })`$md$),
-    ('pv-marca-y-base', 'loader', 'Loader', $md$La flor que respira: es el único indicador de carga de sesión o de pantalla. Tiene un mínimo de 900 ms para que no parpadee. Para listas y tablas se usan esqueletos.
+- `Eco.ui.logo({ nombre, tamano: 'grande'|'compacto', href })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Loader, tema claro](/eco/docs/capturas/loader-claro.png)
+![Logo del sistema, tema claro](/eco/docs/capturas/logo-claro.png)
 
 **Tema oscuro**
 
-![Loader, tema oscuro](/eco/docs/capturas/loader-oscuro.png)
+![Logo del sistema, tema oscuro](/eco/docs/capturas/logo-oscuro.png)$md$),
+    ('pv-marca-y-base', 'loader', 'Loader', $md$La flor que respira: es el único indicador de carga de sesión o de pantalla. Tiene un mínimo de 900 ms para que no parpadee. Para listas y tablas se usan esqueletos.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=loader&h=160)
 
 ## Código JavaScript
 
@@ -318,18 +346,24 @@ Eco.ui.montar('#destino',
 - `Eco.cargando.mostrar(texto)`
 - `Eco.cargando.ocultar()`
 
-> Para el loader de pantalla definí antes `window.ECO_RUTA_ASSETS = '/eco/assets'` (es la ruta por defecto).$md$),
-    ('pv-marca-y-base', 'tema', 'Interruptor de tema (claro / oscuro)', $md$Dos formas de cambiar el tema, ya conectadas. Se acuerda de la elección y, si nunca se eligió, sigue la configuración del sistema operativo. Probalos: cambian toda la página.
+> Para el loader de pantalla definí antes `window.ECO_RUTA_ASSETS = '/eco/assets'` (es la ruta por defecto).
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Interruptor de tema (claro / oscuro), tema claro](/eco/docs/capturas/tema-claro.png)
+![Loader, tema claro](/eco/docs/capturas/loader-claro.png)
 
 **Tema oscuro**
 
-![Interruptor de tema (claro / oscuro), tema oscuro](/eco/docs/capturas/tema-oscuro.png)
+![Loader, tema oscuro](/eco/docs/capturas/loader-oscuro.png)$md$),
+    ('pv-marca-y-base', 'tema', 'Interruptor de tema (claro / oscuro)', $md$Dos formas de cambiar el tema, ya conectadas. Se acuerda de la elección y, si nunca se eligió, sigue la configuración del sistema operativo. Probalos: cambian toda la página.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=tema&h=160)
 
 ## Código JavaScript
 
@@ -352,18 +386,24 @@ Eco.ui.montar('#destino',
 - `Eco.tema.set()`
 - `Eco.tema.actual()`
 
-> Por código: `Eco.tema.alternar()`, `Eco.tema.set('dark' | 'light' | 'auto')`, `Eco.tema.actual()`. Para fijar el tema de una zona sola, ponerle `data-theme="dark"` a su contenedor.$md$),
-    ('pv-pantallas', 'ingreso', 'Pantalla de ingreso', $md$La pantalla completa que usa todo el ecosistema: a la izquierda el panel verde con el patrón de flores, la flor que entra flotando, una frase corta (la palabra entre *asteriscos* sale en rosa) y una línea que explica el sistema; a la derecha el logo, el formulario y el interruptor de tema. Sin pie de página. En pantallas chicas el panel verde se oculta. En una página real va sola, sin `incrustado`.
+> Por código: `Eco.tema.alternar()`, `Eco.tema.set('dark' | 'light' | 'auto')`, `Eco.tema.actual()`. Para fijar el tema de una zona sola, ponerle `data-theme="dark"` a su contenedor.
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Pantalla de ingreso, tema claro](/eco/docs/capturas/ingreso-claro.png)
+![Interruptor de tema (claro / oscuro), tema claro](/eco/docs/capturas/tema-claro.png)
 
 **Tema oscuro**
 
-![Pantalla de ingreso, tema oscuro](/eco/docs/capturas/ingreso-oscuro.png)
+![Interruptor de tema (claro / oscuro), tema oscuro](/eco/docs/capturas/tema-oscuro.png)$md$),
+    ('pv-pantallas', 'ingreso', 'Pantalla de ingreso', $md$La pantalla completa que usa todo el ecosistema: a la izquierda el panel verde con el patrón de flores, la flor que entra flotando, una frase corta (la palabra entre *asteriscos* sale en rosa) y una línea que explica el sistema; a la derecha el logo, el formulario y el interruptor de tema. Sin pie de página. En pantallas chicas el panel verde se oculta. En una página real va sola, sin `incrustado`.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=ingreso&h=600)
 
 ## Código JavaScript
 
@@ -387,18 +427,24 @@ Eco.ui.montar('#destino',
 
 - `Eco.ui.pantallaIngreso({ sistema, etiqueta, titulo, texto, tituloForm, subtitulo, campos, boton, extra, accion, onIngresar, incrustado })`
 
-> Para una página de ingreso real: `<body><div id="app"></div>` y `Eco.ui.montar('#app', Eco.ui.pantallaIngreso({...}))`, sin `incrustado` (ocupa toda la pantalla). Ejemplo completo en Pantallas → Ingreso.$md$),
-    ('pv-pantallas', 'pantalla-inicio', 'Inicio con tarjetas', $md$Estructura de cualquier pantalla interna: cabecera fija con el interruptor de tema y el usuario, título, grilla de tarjetas y pie con patrón de flores.
+> Para una página de ingreso real: `<body><div id="app"></div>` y `Eco.ui.montar('#app', Eco.ui.pantallaIngreso({...}))`, sin `incrustado` (ocupa toda la pantalla). Ejemplo completo en Pantallas → Ingreso.
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Pantalla de inicio, tema claro](/eco/docs/capturas/pantalla-inicio-claro.png)
+![Pantalla de ingreso, tema claro](/eco/docs/capturas/ingreso-claro.png)
 
 **Tema oscuro**
 
-![Pantalla de inicio, tema oscuro](/eco/docs/capturas/pantalla-inicio-oscuro.png)
+![Pantalla de ingreso, tema oscuro](/eco/docs/capturas/ingreso-oscuro.png)$md$),
+    ('pv-pantallas', 'pantalla-inicio', 'Inicio con tarjetas', $md$Estructura de cualquier pantalla interna: cabecera fija con el interruptor de tema y el usuario, título, grilla de tarjetas y pie con patrón de flores.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=p-inicio&h=660)
 
 ## Cómo se arma
 
@@ -419,15 +465,11 @@ Eco.ui.montar('#app', [
 ```$md$),
     ('pv-texto', 'texto', 'Texto: enlace, código, tecla, resaltado y cita', $md$Elementos de texto en línea y en bloque con el estilo del Ministerio.
 
-## Vista previa
+## Vista previa interactiva
 
-**Tema claro**
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
 
-![Texto: enlace, código, tecla, resaltado y cita, tema claro](/eco/docs/capturas/texto-claro.png)
-
-**Tema oscuro**
-
-![Texto: enlace, código, tecla, resaltado y cita, tema oscuro](/eco/docs/capturas/texto-oscuro.png)
+[Demo interactiva](/eco/index.html?solo=texto&h=160)
 
 ## Código JavaScript
 
@@ -455,18 +497,24 @@ Eco.ui.montar('#destino',
 - `Eco.ui.resaltado()`
 - `Eco.ui.cita()`
 - `Eco.ui.separador(texto?)`
-- `Eco.ui.copiar({ valor, texto })`$md$),
-    ('pv-texto', 'spoiler', 'Ver más (spoiler)', $md$Recorta un texto largo y lo expande con un botón.
+- `Eco.ui.copiar({ valor, texto })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Ver más (spoiler), tema claro](/eco/docs/capturas/spoiler-claro.png)
+![Texto: enlace, código, tecla, resaltado y cita, tema claro](/eco/docs/capturas/texto-claro.png)
 
 **Tema oscuro**
 
-![Ver más (spoiler), tema oscuro](/eco/docs/capturas/spoiler-oscuro.png)
+![Texto: enlace, código, tecla, resaltado y cita, tema oscuro](/eco/docs/capturas/texto-oscuro.png)$md$),
+    ('pv-texto', 'spoiler', 'Ver más (spoiler)', $md$Recorta un texto largo y lo expande con un botón.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=spoiler&h=160)
 
 ## Código JavaScript
 
@@ -480,18 +528,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.spoiler({ contenido })`$md$),
-    ('pv-formularios', 'botones', 'Botones', $md$Siempre en píldora. El principal (verde) es uno por pantalla; el resto, secundarios o de borde. El rojo es solo para acciones destructivas.
+- `Eco.ui.spoiler({ contenido })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Botones, tema claro](/eco/docs/capturas/botones-claro.png)
+![Ver más (spoiler), tema claro](/eco/docs/capturas/spoiler-claro.png)
 
 **Tema oscuro**
 
-![Botones, tema oscuro](/eco/docs/capturas/botones-oscuro.png)
+![Ver más (spoiler), tema oscuro](/eco/docs/capturas/spoiler-oscuro.png)$md$),
+    ('pv-formularios', 'botones', 'Botones', $md$Siempre en píldora. El principal (verde) es uno por pantalla; el resto, secundarios o de borde. El rojo es solo para acciones destructivas.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=botones&h=160)
 
 ## Código JavaScript
 
@@ -514,18 +568,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.boton({ texto, icono, variante: 'secundario'|'borde'|'peligro', tamano: 'chico', soloIcono, bloque, deshabilitado, onclick, ayuda })`$md$),
-    ('pv-formularios', 'campos', 'Campos de texto', $md$Etiqueta arriba, ayuda o error abajo. El campo en píldora es para buscadores y para el ingreso. El foco se marca con un anillo verde.
+- `Eco.ui.boton({ texto, icono, variante: 'secundario'|'borde'|'peligro', tamano: 'chico', soloIcono, bloque, deshabilitado, onclick, ayuda })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Campos de texto, tema claro](/eco/docs/capturas/campos-claro.png)
+![Botones, tema claro](/eco/docs/capturas/botones-claro.png)
 
 **Tema oscuro**
 
-![Campos de texto, tema oscuro](/eco/docs/capturas/campos-oscuro.png)
+![Botones, tema oscuro](/eco/docs/capturas/botones-oscuro.png)$md$),
+    ('pv-formularios', 'campos', 'Campos de texto', $md$Etiqueta arriba, ayuda o error abajo. El campo en píldora es para buscadores y para el ingreso. El foco se marca con un anillo verde.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=campos&h=160)
 
 ## Código JavaScript
 
@@ -547,18 +607,24 @@ Eco.ui.montar('#destino',
 ## Funciones
 
 - `Eco.ui.campo({ etiqueta, tipo, placeholder, valor, nombre, ayuda, error, pildora, deshabilitado })`
-- `Eco.ui.areaTexto({ etiqueta, filas, placeholder })`$md$),
-    ('pv-formularios', 'campos-avanzados', 'Campos con ícono, contraseña, número y rango', $md$Buscador con ícono, contraseña con ojo para mostrarla, selector numérico con + y −, y deslizador. Para fechas y horas usá el campo normal con `tipo: 'date'`, `'time'` o `'datetime-local'`.
+- `Eco.ui.areaTexto({ etiqueta, filas, placeholder })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Campos con ícono, contraseña, número y rango, tema claro](/eco/docs/capturas/campos-avanzados-claro.png)
+![Campos de texto, tema claro](/eco/docs/capturas/campos-claro.png)
 
 **Tema oscuro**
 
-![Campos con ícono, contraseña, número y rango, tema oscuro](/eco/docs/capturas/campos-avanzados-oscuro.png)
+![Campos de texto, tema oscuro](/eco/docs/capturas/campos-oscuro.png)$md$),
+    ('pv-formularios', 'campos-avanzados', 'Campos con ícono, contraseña, número y rango', $md$Buscador con ícono, contraseña con ojo para mostrarla, selector numérico con + y −, y deslizador. Para fechas y horas usá el campo normal con `tipo: 'date'`, `'time'` o `'datetime-local'`.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=campos-avanzados&h=160)
 
 ## Código JavaScript
 
@@ -583,18 +649,24 @@ Eco.ui.montar('#destino',
 - `Eco.ui.campoContrasena()`
 - `Eco.ui.campoNumero()`
 - `Eco.ui.rango()`
-- `Eco.ui.campo({ tipo: 'date'|'time'|'datetime-local' })`$md$),
-    ('pv-formularios', 'select', 'Lista desplegable', $md$Para elegir una opción entre varias.
+- `Eco.ui.campo({ tipo: 'date'|'time'|'datetime-local' })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Lista desplegable, tema claro](/eco/docs/capturas/select-claro.png)
+![Campos con ícono, contraseña, número y rango, tema claro](/eco/docs/capturas/campos-avanzados-claro.png)
 
 **Tema oscuro**
 
-![Lista desplegable, tema oscuro](/eco/docs/capturas/select-oscuro.png)
+![Campos con ícono, contraseña, número y rango, tema oscuro](/eco/docs/capturas/campos-avanzados-oscuro.png)$md$),
+    ('pv-formularios', 'select', 'Lista desplegable', $md$Para elegir una opción entre varias.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=select&h=160)
 
 ## Código JavaScript
 
@@ -608,18 +680,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.select({ etiqueta, opciones: ['a','b'] | [{valor, texto}], valor, nombre })`$md$),
-    ('pv-formularios', 'opciones', 'Casillas, opciones e interruptor', $md$Casilla para marcar varias, opción para elegir una, interruptor para activar o desactivar.
+- `Eco.ui.select({ etiqueta, opciones: ['a','b'] | [{valor, texto}], valor, nombre })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Casillas, opciones e interruptor, tema claro](/eco/docs/capturas/opciones-claro.png)
+![Lista desplegable, tema claro](/eco/docs/capturas/select-claro.png)
 
 **Tema oscuro**
 
-![Casillas, opciones e interruptor, tema oscuro](/eco/docs/capturas/opciones-oscuro.png)
+![Lista desplegable, tema oscuro](/eco/docs/capturas/select-oscuro.png)$md$),
+    ('pv-formularios', 'opciones', 'Casillas, opciones e interruptor', $md$Casilla para marcar varias, opción para elegir una, interruptor para activar o desactivar.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=opciones&h=160)
 
 ## Código JavaScript
 
@@ -640,18 +718,24 @@ Eco.ui.montar('#destino',
 ## Funciones
 
 - `Eco.ui.casilla({ texto, tipo: 'checkbox'|'radio', nombre, marcada })`
-- `Eco.ui.interruptor({ texto, marcado })`$md$),
-    ('pv-formularios', 'segmentos', 'Control segmentado y grupo de botones', $md$Para elegir una opción entre pocas (vista, período, modo). El grupo de botones junta acciones relacionadas. El control avisa con el evento `eco-cambio`.
+- `Eco.ui.interruptor({ texto, marcado })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Control segmentado y grupo de botones, tema claro](/eco/docs/capturas/segmentos-claro.png)
+![Casillas, opciones e interruptor, tema claro](/eco/docs/capturas/opciones-claro.png)
 
 **Tema oscuro**
 
-![Control segmentado y grupo de botones, tema oscuro](/eco/docs/capturas/segmentos-oscuro.png)
+![Casillas, opciones e interruptor, tema oscuro](/eco/docs/capturas/opciones-oscuro.png)$md$),
+    ('pv-formularios', 'segmentos', 'Control segmentado y grupo de botones', $md$Para elegir una opción entre pocas (vista, período, modo). El grupo de botones junta acciones relacionadas. El control avisa con el evento `eco-cambio`.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=segmentos&h=160)
 
 ## Código JavaScript
 
@@ -675,18 +759,24 @@ Eco.ui.montar('#destino',
 ## Funciones
 
 - `Eco.ui.segmentos({ opciones, activo })`
-- `Eco.ui.grupoBotones([botones])`$md$),
-    ('pv-formularios', 'archivos', 'Subir archivos', $md$Zona para hacer clic o arrastrar archivos; la lista de elegidos aparece sola. Los archivos están en `input.files` dentro de la zona.
+- `Eco.ui.grupoBotones([botones])`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Subir archivos, tema claro](/eco/docs/capturas/archivos-claro.png)
+![Control segmentado y grupo de botones, tema claro](/eco/docs/capturas/segmentos-claro.png)
 
 **Tema oscuro**
 
-![Subir archivos, tema oscuro](/eco/docs/capturas/archivos-oscuro.png)
+![Control segmentado y grupo de botones, tema oscuro](/eco/docs/capturas/segmentos-oscuro.png)$md$),
+    ('pv-formularios', 'archivos', 'Subir archivos', $md$Zona para hacer clic o arrastrar archivos; la lista de elegidos aparece sola. Los archivos están en `input.files` dentro de la zona.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=archivos&h=160)
 
 ## Código JavaScript
 
@@ -700,18 +790,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.zonaArchivos({ titulo, ayuda, multiple, acepta })`$md$),
-    ('pv-etiquetas-e-indicadores', 'badges', 'Etiquetas', $md$Para estados, roles y conteos. Verde y gris son neutras; las de color solo se usan para estados (semáforo).
+- `Eco.ui.zonaArchivos({ titulo, ayuda, multiple, acepta })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Etiquetas, tema claro](/eco/docs/capturas/badges-claro.png)
+![Subir archivos, tema claro](/eco/docs/capturas/archivos-claro.png)
 
 **Tema oscuro**
 
-![Etiquetas, tema oscuro](/eco/docs/capturas/badges-oscuro.png)
+![Subir archivos, tema oscuro](/eco/docs/capturas/archivos-oscuro.png)$md$),
+    ('pv-etiquetas-e-indicadores', 'badges', 'Etiquetas', $md$Para estados, roles y conteos. Verde y gris son neutras; las de color solo se usan para estados (semáforo).
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=badges&h=160)
 
 ## Código JavaScript
 
@@ -732,18 +828,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.badge({ texto, variante: 'gris'|'borde'|'exito'|'aviso'|'peligro', icono })`$md$),
-    ('pv-etiquetas-e-indicadores', 'chips', 'Chips', $md$Etiquetas que se pueden quitar (filtros activos, destinatarios, categorías). El botón x las elimina solas y avisan con el evento `eco-quitar`. Con `quitable: false` sirven como filtros.
+- `Eco.ui.badge({ texto, variante: 'gris'|'borde'|'exito'|'aviso'|'peligro', icono })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Chips, tema claro](/eco/docs/capturas/chips-claro.png)
+![Etiquetas, tema claro](/eco/docs/capturas/badges-claro.png)
 
 **Tema oscuro**
 
-![Chips, tema oscuro](/eco/docs/capturas/chips-oscuro.png)
+![Etiquetas, tema oscuro](/eco/docs/capturas/badges-oscuro.png)$md$),
+    ('pv-etiquetas-e-indicadores', 'chips', 'Chips', $md$Etiquetas que se pueden quitar (filtros activos, destinatarios, categorías). El botón x las elimina solas y avisan con el evento `eco-quitar`. Con `quitable: false` sirven como filtros.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=chips&h=160)
 
 ## Código JavaScript
 
@@ -763,18 +865,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.chip({ texto, icono, quitable, activo })`$md$),
-    ('pv-etiquetas-e-indicadores', 'indicadores', 'Punto de estado, indicador y calificación', $md$Punto de color para estado (con pulso para "en vivo"), número sobre un ícono para notificaciones, estrellas y anillo de progreso.
+- `Eco.ui.chip({ texto, icono, quitable, activo })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Punto de estado, indicador y calificación, tema claro](/eco/docs/capturas/indicadores-claro.png)
+![Chips, tema claro](/eco/docs/capturas/chips-claro.png)
 
 **Tema oscuro**
 
-![Punto de estado, indicador y calificación, tema oscuro](/eco/docs/capturas/indicadores-oscuro.png)
+![Chips, tema oscuro](/eco/docs/capturas/chips-oscuro.png)$md$),
+    ('pv-etiquetas-e-indicadores', 'indicadores', 'Punto de estado, indicador y calificación', $md$Punto de color para estado (con pulso para "en vivo"), número sobre un ícono para notificaciones, estrellas y anillo de progreso.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=indicadores&h=160)
 
 ## Código JavaScript
 
@@ -798,18 +906,24 @@ Eco.ui.montar('#destino',
 - `Eco.ui.punto({ tipo, pulso, texto })`
 - `Eco.ui.indicador({ valor, contenido })`
 - `Eco.ui.estrellas(valor, total)`
-- `Eco.ui.anillo(0-100)`$md$),
-    ('pv-etiquetas-e-indicadores', 'progreso', 'Barras de progreso y SLA', $md$Con color de semáforo según el estado (por ejemplo, el tiempo de respuesta de un pedido) y versión gruesa.
+- `Eco.ui.anillo(0-100)`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Barras de progreso y SLA, tema claro](/eco/docs/capturas/progreso-claro.png)
+![Punto de estado, indicador y calificación, tema claro](/eco/docs/capturas/indicadores-claro.png)
 
 **Tema oscuro**
 
-![Barras de progreso y SLA, tema oscuro](/eco/docs/capturas/progreso-oscuro.png)
+![Punto de estado, indicador y calificación, tema oscuro](/eco/docs/capturas/indicadores-oscuro.png)$md$),
+    ('pv-etiquetas-e-indicadores', 'progreso', 'Barras de progreso y SLA', $md$Con color de semáforo según el estado (por ejemplo, el tiempo de respuesta de un pedido) y versión gruesa.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=progreso&h=160)
 
 ## Código JavaScript
 
@@ -827,18 +941,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.progreso(valor, { tipo: 'exito'|'aviso'|'peligro', grueso })`$md$),
-    ('pv-contenido', 'tarjetas', 'Tarjetas', $md$La tarjeta del portal. Al pasar el mouse sube 2 px, el borde se vuelve verde y aparece la barra amarilla. Con `href` es un enlace completo; con `acciones` tiene botones propios. La gris es para lo no disponible.
+- `Eco.ui.progreso(valor, { tipo: 'exito'|'aviso'|'peligro', grueso })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Tarjetas, tema claro](/eco/docs/capturas/tarjetas-claro.png)
+![Barras de progreso y SLA, tema claro](/eco/docs/capturas/progreso-claro.png)
 
 **Tema oscuro**
 
-![Tarjetas, tema oscuro](/eco/docs/capturas/tarjetas-oscuro.png)
+![Barras de progreso y SLA, tema oscuro](/eco/docs/capturas/progreso-oscuro.png)$md$),
+    ('pv-contenido', 'tarjetas', 'Tarjetas', $md$La tarjeta del portal. Al pasar el mouse sube 2 px, el borde se vuelve verde y aparece la barra amarilla. Con `href` es un enlace completo; con `acciones` tiene botones propios. La gris es para lo no disponible.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=tarjetas&h=160)
 
 ## Código JavaScript
 
@@ -860,18 +980,24 @@ Eco.ui.montar('#destino',
 ## Funciones
 
 - `Eco.ui.tarjeta({ titulo, texto, icono, href, insignias, acciones, gris })`
-- `Eco.ui.grilla([tarjetas])`$md$),
-    ('pv-contenido', 'panel', 'Panel y dato destacado', $md$El panel agrupa secciones de formularios o estadísticas. El dato destacado muestra una cifra.
+- `Eco.ui.grilla([tarjetas])`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Panel y dato destacado, tema claro](/eco/docs/capturas/panel-claro.png)
+![Tarjetas, tema claro](/eco/docs/capturas/tarjetas-claro.png)
 
 **Tema oscuro**
 
-![Panel y dato destacado, tema oscuro](/eco/docs/capturas/panel-oscuro.png)
+![Tarjetas, tema oscuro](/eco/docs/capturas/tarjetas-oscuro.png)$md$),
+    ('pv-contenido', 'panel', 'Panel y dato destacado', $md$El panel agrupa secciones de formularios o estadísticas. El dato destacado muestra una cifra.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=panel&h=160)
 
 ## Código JavaScript
 
@@ -890,18 +1016,24 @@ Eco.ui.montar('#destino',
 ## Funciones
 
 - `Eco.ui.panel({ titulo, contenido })`
-- `Eco.ui.dato({ titulo, valor, detalle })`$md$),
-    ('pv-contenido', 'ficha', 'Ficha de datos y mensajes', $md$Pares etiqueta / valor para el detalle de un registro, y burbujas de conversación (con nota interna).
+- `Eco.ui.dato({ titulo, valor, detalle })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Ficha de datos y mensajes, tema claro](/eco/docs/capturas/ficha-claro.png)
+![Panel y dato destacado, tema claro](/eco/docs/capturas/panel-claro.png)
 
 **Tema oscuro**
 
-![Ficha de datos y mensajes, tema oscuro](/eco/docs/capturas/ficha-oscuro.png)
+![Panel y dato destacado, tema oscuro](/eco/docs/capturas/panel-oscuro.png)$md$),
+    ('pv-contenido', 'ficha', 'Ficha de datos y mensajes', $md$Pares etiqueta / valor para el detalle de un registro, y burbujas de conversación (con nota interna).
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=ficha&h=160)
 
 ## Código JavaScript
 
@@ -928,18 +1060,24 @@ Eco.ui.montar('#destino',
 ## Funciones
 
 - `Eco.ui.ficha([[etiqueta, valor]])`
-- `Eco.ui.chat([{ texto, autor, hora, propio, nota }])`$md$),
-    ('pv-contenido', 'tabla', 'Tabla', $md$Encabezado fijo con texto chico en mayúsculas (único lugar donde se usan), filas con cebra suave y resaltado al pasar el mouse. Las celdas aceptan HTML (por ejemplo, etiquetas). Sin filas muestra el estado vacío.
+- `Eco.ui.chat([{ texto, autor, hora, propio, nota }])`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Tabla, tema claro](/eco/docs/capturas/tabla-claro.png)
+![Ficha de datos y mensajes, tema claro](/eco/docs/capturas/ficha-claro.png)
 
 **Tema oscuro**
 
-![Tabla, tema oscuro](/eco/docs/capturas/tabla-oscuro.png)
+![Ficha de datos y mensajes, tema oscuro](/eco/docs/capturas/ficha-oscuro.png)$md$),
+    ('pv-contenido', 'tabla', 'Tabla', $md$Encabezado fijo con texto chico en mayúsculas (único lugar donde se usan), filas con cebra suave y resaltado al pasar el mouse. Las celdas aceptan HTML (por ejemplo, etiquetas). Sin filas muestra el estado vacío.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=tabla&h=160)
 
 ## Código JavaScript
 
@@ -964,18 +1102,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.tabla({ columnas, filas, seleccionada, vacio })`$md$),
-    ('pv-contenido', 'linea', 'Línea de tiempo (historial)', $md$Para el historial de un pedido o registro: quién hizo qué y cuándo.
+- `Eco.ui.tabla({ columnas, filas, seleccionada, vacio })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Línea de tiempo (historial), tema claro](/eco/docs/capturas/linea-claro.png)
+![Tabla, tema claro](/eco/docs/capturas/tabla-claro.png)
 
 **Tema oscuro**
 
-![Línea de tiempo (historial), tema oscuro](/eco/docs/capturas/linea-oscuro.png)
+![Tabla, tema oscuro](/eco/docs/capturas/tabla-oscuro.png)$md$),
+    ('pv-contenido', 'linea', 'Línea de tiempo (historial)', $md$Para el historial de un pedido o registro: quién hizo qué y cuándo.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=linea&h=160)
 
 ## Código JavaScript
 
@@ -993,18 +1137,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.linea([{ titulo, fecha, texto, icono, tipo }])`$md$),
-    ('pv-contenido', 'kanban', 'Tablero (kanban)', $md$Columnas con tarjetas, como el tablero de pedidos de Soporte.
+- `Eco.ui.linea([{ titulo, fecha, texto, icono, tipo }])`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Tablero (kanban), tema claro](/eco/docs/capturas/kanban-claro.png)
+![Línea de tiempo (historial), tema claro](/eco/docs/capturas/linea-claro.png)
 
 **Tema oscuro**
 
-![Tablero (kanban), tema oscuro](/eco/docs/capturas/kanban-oscuro.png)
+![Línea de tiempo (historial), tema oscuro](/eco/docs/capturas/linea-oscuro.png)$md$),
+    ('pv-contenido', 'kanban', 'Tablero (kanban)', $md$Columnas con tarjetas, como el tablero de pedidos de Soporte.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=kanban&h=160)
 
 ## Código JavaScript
 
@@ -1024,18 +1174,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.kanban([{ titulo, tarjetas: [{ titulo, texto, pie, badge, variante }] }])`$md$),
-    ('pv-mensajes-y-estados', 'avisos-linea', 'Avisos en línea (alertas)', $md$Para mensajes que no necesitan una ventana. Pueden llevar título y botón de cierre. Para resultados de una acción usá el aviso emergente (toast).
+- `Eco.ui.kanban([{ titulo, tarjetas: [{ titulo, texto, pie, badge, variante }] }])`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Avisos en línea (alertas), tema claro](/eco/docs/capturas/avisos-linea-claro.png)
+![Tablero (kanban), tema claro](/eco/docs/capturas/kanban-claro.png)
 
 **Tema oscuro**
 
-![Avisos en línea (alertas), tema oscuro](/eco/docs/capturas/avisos-linea-oscuro.png)
+![Tablero (kanban), tema oscuro](/eco/docs/capturas/kanban-oscuro.png)$md$),
+    ('pv-mensajes-y-estados', 'avisos-linea', 'Avisos en línea (alertas)', $md$Para mensajes que no necesitan una ventana. Pueden llevar título y botón de cierre. Para resultados de una acción usá el aviso emergente (toast).
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=avisos-linea&h=160)
 
 ## Código JavaScript
 
@@ -1054,18 +1210,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.aviso({ texto, titulo, tipo: 'info'|'exito'|'aviso'|'peligro', cerrable })`$md$),
-    ('pv-mensajes-y-estados', 'estado', 'Estado vacío y de error', $md$Para pantallas o secciones sin contenido, sin resultados o con un fallo. Siempre con una salida (botón).
+- `Eco.ui.aviso({ texto, titulo, tipo: 'info'|'exito'|'aviso'|'peligro', cerrable })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Estado vacío y de error, tema claro](/eco/docs/capturas/estado-claro.png)
+![Avisos en línea (alertas), tema claro](/eco/docs/capturas/avisos-linea-claro.png)
 
 **Tema oscuro**
 
-![Estado vacío y de error, tema oscuro](/eco/docs/capturas/estado-oscuro.png)
+![Avisos en línea (alertas), tema oscuro](/eco/docs/capturas/avisos-linea-oscuro.png)$md$),
+    ('pv-mensajes-y-estados', 'estado', 'Estado vacío y de error', $md$Para pantallas o secciones sin contenido, sin resultados o con un fallo. Siempre con una salida (botón).
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=estado&h=160)
 
 ## Código JavaScript
 
@@ -1084,18 +1246,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.estado({ icono, titulo, texto, tipo: 'error', acciones })`$md$),
-    ('pv-mensajes-y-estados', 'carga-sobre', 'Carga sobre un contenido', $md$Tapa una zona con la flor mientras se actualiza (equivale al LoadingOverlay de Mantine). El loader de pantalla completa está en "Loader".
+- `Eco.ui.estado({ icono, titulo, texto, tipo: 'error', acciones })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Carga sobre un contenido, tema claro](/eco/docs/capturas/carga-sobre-claro.png)
+![Estado vacío y de error, tema claro](/eco/docs/capturas/estado-claro.png)
 
 **Tema oscuro**
 
-![Carga sobre un contenido, tema oscuro](/eco/docs/capturas/carga-sobre-oscuro.png)
+![Estado vacío y de error, tema oscuro](/eco/docs/capturas/estado-oscuro.png)$md$),
+    ('pv-mensajes-y-estados', 'carga-sobre', 'Carga sobre un contenido', $md$Tapa una zona con la flor mientras se actualiza (equivale al LoadingOverlay de Mantine). El loader de pantalla completa está en "Loader".
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=carga-sobre&h=160)
 
 ## Código JavaScript
 
@@ -1111,18 +1279,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.cargandoSobre(contenido)`$md$),
-    ('pv-mensajes-y-estados', 'avisos', 'Avisos y confirmaciones (SweetAlert2)', $md$Reemplazan a `alert()`, `confirm()` y `prompt()`, que no se usan nunca. Toast para el resultado de una acción; confirmación para lo que no se deshace; el borrado siempre con botón rojo. Requieren cargar `sweetalert2.all.min.js`. Ya son JavaScript puro, no hay HTML que copiar.
+- `Eco.ui.cargandoSobre(contenido)`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Avisos y confirmaciones (SweetAlert2), tema claro](/eco/docs/capturas/avisos-claro.png)
+![Carga sobre un contenido, tema claro](/eco/docs/capturas/carga-sobre-claro.png)
 
 **Tema oscuro**
 
-![Avisos y confirmaciones (SweetAlert2), tema oscuro](/eco/docs/capturas/avisos-oscuro.png)
+![Carga sobre un contenido, tema oscuro](/eco/docs/capturas/carga-sobre-oscuro.png)$md$),
+    ('pv-mensajes-y-estados', 'avisos', 'Avisos y confirmaciones (SweetAlert2)', $md$Reemplazan a `alert()`, `confirm()` y `prompt()`, que no se usan nunca. Toast para el resultado de una acción; confirmación para lo que no se deshace; el borrado siempre con botón rojo. Requieren cargar `sweetalert2.all.min.js`. Ya son JavaScript puro, no hay HTML que copiar.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=avisos&h=520)
 
 ## Código JavaScript
 
@@ -1149,18 +1323,24 @@ const correo = await Eco.pedirTexto({ titulo: 'Recuperar contraseña', etiqueta:
 - `Eco.confirmarBorrado()`
 - `Eco.pedirTexto()`
 
-> `confirmar` y `confirmarBorrado` devuelven `true/false`; `pedirTexto` devuelve el texto o `null` si se cancela. Probalos con los botones de la vista previa.$md$),
-    ('pv-navegacion', 'pestanas', 'Pestañas', $md$Cambian entre paneles sin recargar. Funcionan solas, sin escribir nada más.
+> `confirmar` y `confirmarBorrado` devuelven `true/false`; `pedirTexto` devuelve el texto o `null` si se cancela. Probalos con los botones de la vista previa.
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Pestañas, tema claro](/eco/docs/capturas/pestanas-claro.png)
+![Avisos y confirmaciones (SweetAlert2), tema claro](/eco/docs/capturas/avisos-claro.png)
 
 **Tema oscuro**
 
-![Pestañas, tema oscuro](/eco/docs/capturas/pestanas-oscuro.png)
+![Avisos y confirmaciones (SweetAlert2), tema oscuro](/eco/docs/capturas/avisos-oscuro.png)$md$),
+    ('pv-navegacion', 'pestanas', 'Pestañas', $md$Cambian entre paneles sin recargar. Funcionan solas, sin escribir nada más.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=pestanas&h=160)
 
 ## Código JavaScript
 
@@ -1178,18 +1358,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.pestanas({ items: [{ titulo, contenido }], activa })`$md$),
-    ('pv-navegacion', 'paginacion', 'Paginación, migas y progreso', $md$Navegación entre páginas de una lista, ubicación dentro del sistema y avance de un proceso.
+- `Eco.ui.pestanas({ items: [{ titulo, contenido }], activa })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Paginación, migas y progreso, tema claro](/eco/docs/capturas/paginacion-claro.png)
+![Pestañas, tema claro](/eco/docs/capturas/pestanas-claro.png)
 
 **Tema oscuro**
 
-![Paginación, migas y progreso, tema oscuro](/eco/docs/capturas/paginacion-oscuro.png)
+![Pestañas, tema oscuro](/eco/docs/capturas/pestanas-oscuro.png)$md$),
+    ('pv-navegacion', 'paginacion', 'Paginación, migas y progreso', $md$Navegación entre páginas de una lista, ubicación dentro del sistema y avance de un proceso.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=paginacion&h=160)
 
 ## Código JavaScript
 
@@ -1209,18 +1395,24 @@ Eco.ui.montar('#destino',
 
 - `Eco.ui.paginacion({ actual, total })`
 - `Eco.ui.migas([{ texto, href }])`
-- `Eco.ui.progreso(0-100)`$md$),
-    ('pv-navegacion', 'pasos', 'Pasos (stepper)', $md$Muestra en qué paso va un proceso de varias etapas.
+- `Eco.ui.progreso(0-100)`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Pasos (stepper), tema claro](/eco/docs/capturas/pasos-claro.png)
+![Paginación, migas y progreso, tema claro](/eco/docs/capturas/paginacion-claro.png)
 
 **Tema oscuro**
 
-![Pasos (stepper), tema oscuro](/eco/docs/capturas/pasos-oscuro.png)
+![Paginación, migas y progreso, tema oscuro](/eco/docs/capturas/paginacion-oscuro.png)$md$),
+    ('pv-navegacion', 'pasos', 'Pasos (stepper)', $md$Muestra en qué paso va un proceso de varias etapas.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=pasos&h=160)
 
 ## Código JavaScript
 
@@ -1234,18 +1426,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.pasos({ items, actual })`$md$),
-    ('pv-navegacion', 'menu', 'Menú desplegable, acordeón y ayuda', $md$El menú y el acordeón usan `<details>` nativo (sin JavaScript extra). La ayuda aparece al pasar el mouse con la opción `ayuda` del botón.
+- `Eco.ui.pasos({ items, actual })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Menú desplegable, acordeón y ayuda, tema claro](/eco/docs/capturas/menu-claro.png)
+![Pasos (stepper), tema claro](/eco/docs/capturas/pasos-claro.png)
 
 **Tema oscuro**
 
-![Menú desplegable, acordeón y ayuda, tema oscuro](/eco/docs/capturas/menu-oscuro.png)
+![Pasos (stepper), tema oscuro](/eco/docs/capturas/pasos-oscuro.png)$md$),
+    ('pv-navegacion', 'menu', 'Menú desplegable, acordeón y ayuda', $md$El menú y el acordeón usan `<details>` nativo (sin JavaScript extra). La ayuda aparece al pasar el mouse con la opción `ayuda` del botón.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=menu&h=160)
 
 ## Código JavaScript
 
@@ -1271,18 +1469,24 @@ Eco.ui.montar('#destino',
 
 - `Eco.ui.menu({ texto, icono, items: [{ texto, icono, href, onclick }] })`
 - `Eco.ui.acordeon({ titulo, contenido, abierto })`
-- `Eco.ui.avatar(iniciales)`$md$),
-    ('pv-navegacion', 'arbol', 'Árbol y tabla de contenidos', $md$Jerarquías (categorías, carpetas, áreas) con ramas que se abren y cierran, y el índice de una página larga.
+- `Eco.ui.avatar(iniciales)`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Árbol y tabla de contenidos, tema claro](/eco/docs/capturas/arbol-claro.png)
+![Menú desplegable, acordeón y ayuda, tema claro](/eco/docs/capturas/menu-claro.png)
 
 **Tema oscuro**
 
-![Árbol y tabla de contenidos, tema oscuro](/eco/docs/capturas/arbol-oscuro.png)
+![Menú desplegable, acordeón y ayuda, tema oscuro](/eco/docs/capturas/menu-oscuro.png)$md$),
+    ('pv-navegacion', 'arbol', 'Árbol y tabla de contenidos', $md$Jerarquías (categorías, carpetas, áreas) con ramas que se abren y cierran, y el índice de una página larga.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=arbol&h=160)
 
 ## Código JavaScript
 
@@ -1306,18 +1510,24 @@ Eco.ui.montar('#destino',
 ## Funciones
 
 - `Eco.ui.arbol([{ texto, icono, href, hijos, abierto, activo }])`
-- `Eco.ui.toc([{ texto, href, activo, sub }])`$md$),
-    ('pv-navegacion', 'nav', 'Navegación lateral y estructura de app', $md$Menú lateral colapsable (el botón de arriba lo reduce a solo íconos y recuerda la elección), con secciones, ícono, contador y página actual; y la estructura completa de una aplicación (lateral + contenido con encabezado). Es el equivalente de NavLink y AppShell.
+- `Eco.ui.toc([{ texto, href, activo, sub }])`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Navegación lateral y estructura de app, tema claro](/eco/docs/capturas/nav-claro.png)
+![Árbol y tabla de contenidos, tema claro](/eco/docs/capturas/arbol-claro.png)
 
 **Tema oscuro**
 
-![Navegación lateral y estructura de app, tema oscuro](/eco/docs/capturas/nav-oscuro.png)
+![Árbol y tabla de contenidos, tema oscuro](/eco/docs/capturas/arbol-oscuro.png)$md$),
+    ('pv-navegacion', 'nav', 'Navegación lateral y estructura de app', $md$Menú lateral colapsable (el botón de arriba lo reduce a solo íconos y recuerda la elección), con secciones, ícono, contador y página actual; y la estructura completa de una aplicación (lateral + contenido con encabezado). Es el equivalente de NavLink y AppShell.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=nav&h=160)
 
 ## Código JavaScript
 
@@ -1345,18 +1555,24 @@ Eco.ui.montar('#destino',
 - `Eco.ui.nav([{ titulo, items }])`
 - `Eco.ui.app({ sistema, lateral, contenido, colapsado, recordar })`
 - `Eco.ui.colapsarLateral(app)`
-- `Eco.ui.encabezado({ titulo, texto, migas, acciones })`$md$),
-    ('pv-ventanas-y-capas', 'titulo-panel', 'Título de panel', $md$Ícono verde en un cuadro + título + subtítulo. Va en la cabecera de modales y cajones.
+- `Eco.ui.encabezado({ titulo, texto, migas, acciones })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Título de panel, tema claro](/eco/docs/capturas/titulo-panel-claro.png)
+![Navegación lateral y estructura de app, tema claro](/eco/docs/capturas/nav-claro.png)
 
 **Tema oscuro**
 
-![Título de panel, tema oscuro](/eco/docs/capturas/titulo-panel-oscuro.png)
+![Navegación lateral y estructura de app, tema oscuro](/eco/docs/capturas/nav-oscuro.png)$md$),
+    ('pv-ventanas-y-capas', 'titulo-panel', 'Título de panel', $md$Ícono verde en un cuadro + título + subtítulo. Va en la cabecera de modales y cajones.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=titulo-panel&h=160)
 
 ## Código JavaScript
 
@@ -1370,18 +1586,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.tituloPanel({ icono, titulo, subtitulo })`$md$),
-    ('pv-ventanas-y-capas', 'modal', 'Modal', $md$Usa el `<dialog>` nativo: fondo oscuro con desenfoque, se cierra con Esc, con el fondo o con un botón `data-eco-cerrar`. Se abre con `Eco.ui.abrir('id')`.
+- `Eco.ui.tituloPanel({ icono, titulo, subtitulo })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Modal, tema claro](/eco/docs/capturas/modal-claro.png)
+![Título de panel, tema claro](/eco/docs/capturas/titulo-panel-claro.png)
 
 **Tema oscuro**
 
-![Modal, tema oscuro](/eco/docs/capturas/modal-oscuro.png)
+![Título de panel, tema oscuro](/eco/docs/capturas/titulo-panel-oscuro.png)$md$),
+    ('pv-ventanas-y-capas', 'modal', 'Modal', $md$Usa el `<dialog>` nativo: fondo oscuro con desenfoque, se cierra con Esc, con el fondo o con un botón `data-eco-cerrar`. Se abre con `Eco.ui.abrir('id')`.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=modal&h=520)
 
 ## Código JavaScript
 
@@ -1405,18 +1627,24 @@ Eco.ui.montar('#destino',
 
 - `Eco.ui.modal({ id, icono, titulo, subtitulo, cuerpo, pie })`
 - `Eco.ui.abrir(id)`
-- `Eco.ui.cerrar(id)`$md$),
-    ('pv-ventanas-y-capas', 'cajon', 'Cajón lateral', $md$Para detalles y formularios largos. Entra deslizando desde la derecha. Mismo funcionamiento que el modal.
+- `Eco.ui.cerrar(id)`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Cajón lateral, tema claro](/eco/docs/capturas/cajon-claro.png)
+![Modal, tema claro](/eco/docs/capturas/modal-claro.png)
 
 **Tema oscuro**
 
-![Cajón lateral, tema oscuro](/eco/docs/capturas/cajon-oscuro.png)
+![Modal, tema oscuro](/eco/docs/capturas/modal-oscuro.png)$md$),
+    ('pv-ventanas-y-capas', 'cajon', 'Cajón lateral', $md$Para detalles y formularios largos. Entra deslizando desde la derecha. Mismo funcionamiento que el modal.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=cajon&h=520)
 
 ## Código JavaScript
 
@@ -1436,18 +1664,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.cajon({ id, icono, titulo, subtitulo, cuerpo, pie })`$md$),
-    ('pv-ventanas-y-capas', 'popover', 'Popover y área con scroll', $md$Caja flotante con contenido libre que se abre con un clic, y un área con barra de desplazamiento fina.
+- `Eco.ui.cajon({ id, icono, titulo, subtitulo, cuerpo, pie })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Popover y área con scroll, tema claro](/eco/docs/capturas/popover-claro.png)
+![Cajón lateral, tema claro](/eco/docs/capturas/cajon-claro.png)
 
 **Tema oscuro**
 
-![Popover y área con scroll, tema oscuro](/eco/docs/capturas/popover-oscuro.png)
+![Cajón lateral, tema oscuro](/eco/docs/capturas/cajon-oscuro.png)$md$),
+    ('pv-ventanas-y-capas', 'popover', 'Popover y área con scroll', $md$Caja flotante con contenido libre que se abre con un clic, y un área con barra de desplazamiento fina.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=popover&h=160)
 
 ## Código JavaScript
 
@@ -1466,18 +1700,24 @@ Eco.ui.montar('#destino',
 ## Funciones
 
 - `Eco.ui.popover({ texto, icono, contenido })`
-- `Eco.ui.scroll({ alto, contenido })`$md$),
-    ('pv-ventanas-y-capas', 'barra-flotante', 'Barra de acciones flotante', $md$Aparece abajo al seleccionar filas de una tabla, con borde verde. Acá se muestra en el lugar; en un sistema queda fija al pie de la pantalla.
+- `Eco.ui.scroll({ alto, contenido })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Barra de acciones flotante, tema claro](/eco/docs/capturas/barra-flotante-claro.png)
+![Popover y área con scroll, tema claro](/eco/docs/capturas/popover-claro.png)
 
 **Tema oscuro**
 
-![Barra de acciones flotante, tema oscuro](/eco/docs/capturas/barra-flotante-oscuro.png)
+![Popover y área con scroll, tema oscuro](/eco/docs/capturas/popover-oscuro.png)$md$),
+    ('pv-ventanas-y-capas', 'barra-flotante', 'Barra de acciones flotante', $md$Aparece abajo al seleccionar filas de una tabla, con borde verde. Acá se muestra en el lugar; en un sistema queda fija al pie de la pantalla.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=barra-flotante&h=160)
 
 ## Código JavaScript
 
@@ -1495,18 +1735,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.barraFlotante({ cantidad, acciones })`$md$),
-    ('pv-estructura-de-pagina', 'cabecera', 'Cabecera', $md$Fija arriba, con desenfoque. Logo a la izquierda; a la derecha el interruptor de tema, el usuario (nombre y rol) y "Cerrar sesión".
+- `Eco.ui.barraFlotante({ cantidad, acciones })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Cabecera, tema claro](/eco/docs/capturas/cabecera-claro.png)
+![Barra de acciones flotante, tema claro](/eco/docs/capturas/barra-flotante-claro.png)
 
 **Tema oscuro**
 
-![Cabecera, tema oscuro](/eco/docs/capturas/cabecera-oscuro.png)
+![Barra de acciones flotante, tema oscuro](/eco/docs/capturas/barra-flotante-oscuro.png)$md$),
+    ('pv-estructura-de-pagina', 'cabecera', 'Cabecera', $md$Fija arriba, con desenfoque. Logo a la izquierda; a la derecha el interruptor de tema, el usuario (nombre y rol) y "Cerrar sesión".
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=cabecera&h=160)
 
 ## Código JavaScript
 
@@ -1521,18 +1767,24 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.cabecera({ sistema, usuario, rol, onSalir, salir })`$md$),
-    ('pv-estructura-de-pagina', 'pie', 'Pie de página', $md$Verde oscuro con el patrón de flores desvaneciéndose a la derecha. La firma de Misiones va sobre una placa clara y no se recolorea. Las pantallas de ingreso no llevan pie.
+- `Eco.ui.cabecera({ sistema, usuario, rol, onSalir, salir })`
 
-## Vista previa
+## Capturas
 
 **Tema claro**
 
-![Pie de página, tema claro](/eco/docs/capturas/pie-claro.png)
+![Cabecera, tema claro](/eco/docs/capturas/cabecera-claro.png)
 
 **Tema oscuro**
 
-![Pie de página, tema oscuro](/eco/docs/capturas/pie-oscuro.png)
+![Cabecera, tema oscuro](/eco/docs/capturas/cabecera-oscuro.png)$md$),
+    ('pv-estructura-de-pagina', 'pie', 'Pie de página', $md$Verde oscuro con el patrón de flores desvaneciéndose a la derecha. La firma de Misiones va sobre una placa clara y no se recolorea. Las pantallas de ingreso no llevan pie.
+
+## Vista previa interactiva
+
+Probala acá mismo: se puede tocar y cambiar entre tema claro y oscuro.
+
+[Demo interactiva](/eco/index.html?solo=pie&h=160)
 
 ## Código JavaScript
 
@@ -1546,7 +1798,17 @@ Eco.ui.montar('#destino',
 
 ## Funciones
 
-- `Eco.ui.pie({ sistema })`$md$)
+- `Eco.ui.pie({ sistema })`
+
+## Capturas
+
+**Tema claro**
+
+![Pie de página, tema claro](/eco/docs/capturas/pie-claro.png)
+
+**Tema oscuro**
+
+![Pie de página, tema oscuro](/eco/docs/capturas/pie-oscuro.png)$md$)
 ) AS v(seccion, slug, titulo, md) ON v.seccion = sec.slug
   RETURNING id, titulo, contenido_md
 )
