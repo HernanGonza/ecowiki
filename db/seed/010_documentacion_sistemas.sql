@@ -2,15 +2,20 @@
 -- GENERADO por scripts/generar-seed-sistemas.py a partir de docs-sistemas/: no editar a mano (se edita desde la wiki o se regenera).
 -- Reemplaza a la antigua sección "Recaudaciones" (ver db/manual/borrar-recaudaciones.sql para quitarla de una wiki ya cargada).
 INSERT INTO sections (space_id, slug, titulo, descripcion, padre_id, orden, icono, acceso)
+SELECT p.space_id, 'sistemas', 'Sistemas', 'Documentación de los sistemas del Ministerio que están desplegados.', p.id, 20, '🧩', 'general'
+FROM sections p JOIN spaces s ON s.id = p.space_id AND s.slug = 'gabinete-ministerial' AND p.slug = 'desarrollo-y-sistemas'
+ON CONFLICT (space_id, slug) DO NOTHING;
+
+INSERT INTO sections (space_id, slug, titulo, descripcion, padre_id, orden, icono, acceso)
 SELECT p.space_id, v.slug, v.titulo, v.descripcion, p.id, v.orden, v.icono, 'general'
 FROM sections p
-JOIN spaces s ON s.id = p.space_id AND s.slug = 'gabinete-ministerial' AND p.slug = 'desarrollo-y-sistemas'
+JOIN spaces s ON s.id = p.space_id AND s.slug = 'gabinete-ministerial' AND p.slug = 'sistemas'
 JOIN (VALUES
-  ('ecodatos', 'ECOdatos', 'Formularios y datos ambientales: web, aplicación móvil y backend Supabase.', 20, '📊'),
-  ('ecoportal', 'ECOportal', 'Ingreso único y botonera de sistemas; panel de administración de tarjetas.', 30, '🚪'),
-  ('ecoclaves', 'ECOclaves', 'Gestor de contraseñas del Ministerio (Vaultwarden con el tema ECO).', 40, '🔑'),
-  ('ecowiki', 'ECOwiki', 'Base de conocimiento del Ministerio.', 50, '📚'),
-  ('ecosoporte', 'ECOsoporte', 'Pedidos de soporte informático con tablero, chat y plazos.', 60, '🛟')
+  ('ecodatos', 'ECOdatos', 'Formularios y datos ambientales: web, aplicación móvil y backend Supabase.', 10, '📊'),
+  ('ecoportal', 'ECOportal', 'Ingreso único y botonera de sistemas; panel de administración de tarjetas.', 20, '🚪'),
+  ('ecoclaves', 'ECOclaves', 'Gestor de contraseñas del Ministerio (Vaultwarden con el tema ECO).', 30, '🔑'),
+  ('ecowiki', 'ECOwiki', 'Base de conocimiento del Ministerio.', 40, '📚'),
+  ('ecosoporte', 'ECOsoporte', 'Pedidos de soporte informático con tablero, chat y plazos.', 50, '🛟')
 ) AS v(slug, titulo, descripcion, orden, icono) ON true
 ON CONFLICT (space_id, slug) DO NOTHING;
 
@@ -20,6 +25,15 @@ WITH nuevas AS (
   FROM sections sec
   JOIN spaces sp ON sp.id = sec.space_id AND sp.slug = 'gabinete-ministerial'
   JOIN (VALUES
+    ('sistemas', 'indice', 'Sistemas', $md$Documentación de los sistemas del Ministerio que están desplegados. Cada uno tiene su propia sección con qué es, arquitectura, accesos y roles, y despliegue y operación.
+
+| Sistema | Para qué sirve |
+| --- | --- |
+| [ECOportal](/gabinete-ministerial/s/ecoportal/indice) | Ingreso único y botonera de sistemas; panel para agregar tarjetas |
+| [ECOwiki](/gabinete-ministerial/s/ecowiki/indice) | Base de conocimiento del Ministerio |
+| [ECOsoporte](/gabinete-ministerial/s/ecosoporte/indice) | Pedidos de soporte informático |
+| [ECOclaves](/gabinete-ministerial/s/ecoclaves/indice) | Gestor de contraseñas |
+| [ECOdatos](/gabinete-ministerial/s/ecodatos/indice) | Formularios y datos ambientales, con aplicación móvil |$md$),
     ('ecodatos', 'indice', 'ECOdatos', $md$Plataforma de formularios y datos ambientales del Ministerio: relevamientos de campo, solicitudes, actas y perforaciones, con una web para el escritorio y una aplicación móvil. Dirección: `https://ecodatos.ecologia.misiones.gob.ar`.
 
 ## Partes

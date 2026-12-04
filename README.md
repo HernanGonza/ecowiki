@@ -1,6 +1,8 @@
-# Wiki MERNR
+# ECOwiki
 
 Base de conocimiento del Ministerio de Ecología y Recursos Naturales Renovables de Misiones.
+
+Producción: <https://ecowiki.ecologia.misiones.gob.ar>
 Plataforma **multi-espacio**: cada área del Ministerio tiene su espacio, con secciones, páginas,
 anuncios, estado de sistemas y referencias a credenciales. El primer espacio es *Ordenamiento Territorial*.
 
@@ -108,9 +110,9 @@ dependencia `jose`). Contrato: `login-central/docs/sso/CONTRATO.md`. Rutas públ
 | Variable | Valor / función |
 |---|---|
 | `SSO_JWKS_URL` | JWKS del portal (https). **Vacía = SSO desactivado** (`/sso/*` responde 404). |
-| `SSO_ISSUER` | `iss` del portal, ej. `https://ecodatos.ecologia.misiones.gob.ar/portal` (incluye el path). |
+| `SSO_ISSUER` | `iss` del portal, ej. `https://ecoportal.ecologia.misiones.gob.ar` (incluye el path). |
 | `SSO_AUDIENCE` | Id de la Wiki en el portal (`wiki`). |
-| `SSO_PORTAL_URL` | URL del portal (`https://ecodatos.ecologia.misiones.gob.ar/portal/`): enlace "sin acceso" y, de ella, el origen del anti-CSRF. |
+| `SSO_PORTAL_URL` | URL del portal (`https://ecoportal.ecologia.misiones.gob.ar/`): enlace "sin acceso" y, de ella, el origen del anti-CSRF. |
 | `WIKI_INICIO_URL` | Destino del 302 (def. `/`, la página principal). Solo si la wiki cuelga de un prefijo (`/wiki/`) hay que indicarlo. |
 | `PORTAL_URL` | Solo para el botón de `/login`. |
 
@@ -142,12 +144,12 @@ en la Wiki (el caso "duplicado" del contrato no aplica acá).
 
 1. Actualizar el código en la VM y completar en `.env` (ver `.env.example`):
    ```
-   SSO_ISSUER=https://ecodatos.ecologia.misiones.gob.ar/portal
-   SSO_JWKS_URL=https://ecodatos.ecologia.misiones.gob.ar/portal/.well-known/jwks.json
+   SSO_ISSUER=https://ecoportal.ecologia.misiones.gob.ar
+   SSO_JWKS_URL=https://ecoportal.ecologia.misiones.gob.ar/.well-known/jwks.json
    SSO_AUDIENCE=wiki
-   SSO_PORTAL_URL=https://ecodatos.ecologia.misiones.gob.ar/portal/
-   WIKI_INICIO_URL=/wiki/
-   PORTAL_URL=https://ecodatos.ecologia.misiones.gob.ar/portal/
+   SSO_PORTAL_URL=https://ecoportal.ecologia.misiones.gob.ar/
+   WIKI_INICIO_URL=/
+   PORTAL_URL=https://ecoportal.ecologia.misiones.gob.ar/
    ```
    Borrar `PORTAL_JWT_SECRET`, `PORTAL_JWT_ISSUER` y `PORTAL_JWT_AUDIENCE`: ya no se usan.
 2. `docker compose up -d --build`. El arranque de la API corre `migrate.js`, que aplica la **migración 004**
@@ -158,14 +160,14 @@ en la Wiki (el caso "duplicado" del contrato no aplica acá).
    docker compose exec api node -e "fetch(process.env.SSO_JWKS_URL).then(async r=>{console.log(r.status);console.log((await r.json()).keys?.map(k=>k.kid))}).catch(e=>{console.error('FALLA',e.cause?.code||e.message);process.exit(1)})"
    ```
    Debe mostrar `200` y los `kid`. Si falla por timeout/conexión (hairpin de red), descomentar el bloque `extra_hosts` del servicio `api`
-   en `docker-compose.yml` (`ecodatos.ecologia.misiones.gob.ar:host-gateway`) y `docker compose up -d api`.
+   en `docker-compose.yml` (`ecoportal.ecologia.misiones.gob.ar:host-gateway`) y `docker compose up -d api`.
 4. Comprobar las rutas por el camino real (sin pase deben dar 401/403, no 404 ni HTML de la web):
    ```bash
-   curl -si https://ecodatos.ecologia.misiones.gob.ar/wiki/sso/acceso | head -3    # 401, Cache-Control: no-store
-   curl -si -X POST -d token=x https://ecodatos.ecologia.misiones.gob.ar/wiki/sso/login | head -3   # 403
+   curl -si https://ecowiki.ecologia.misiones.gob.ar/sso/acceso | head -3    # 401, Cache-Control: no-store
+   curl -si -X POST -d token=x https://ecowiki.ecologia.misiones.gob.ar/sso/login | head -3   # 403
    ```
    Un 404 significa `SSO_JWKS_URL` vacío; un HTML de la SPA significa que `wiki-web` no se reconstruyó.
-5. Dar de alta el sistema `wiki` en el portal (`url_login=https://ecodatos.ecologia.misiones.gob.ar/wiki/sso/login`,
+5. Dar de alta el sistema `wiki` en el portal (`url_login=https://ecowiki.ecologia.misiones.gob.ar/sso/login`,
    `url_acceso=.../wiki/sso/acceso`) y probar el ingreso desde la botonera.
 
 ## Documentación de los sistemas (`docs-sistemas/`)
@@ -245,7 +247,9 @@ la vista previa se arma al lado mientras se escribe (pestañas Editar / Vista pr
 - **Pendiente de este modelo:** los anuncios siguen en Markdown (la columna `announcements.cuerpo_json` ya existe,
   falta API y pantalla).
 
-## Publicarla en una ruta del dominio de ecodatos (`/wiki/`)
+## Publicarla en una ruta de otro dominio (`/wiki/`) — histórico
+
+Ya no se usa en producción (la wiki tiene su propio dominio); queda para quien necesite colgarla de una ruta.
 
 La app puede colgar de una ruta en vez de la raíz. En el `.env` del servidor:
 
