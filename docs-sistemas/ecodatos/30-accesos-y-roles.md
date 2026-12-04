@@ -2,7 +2,7 @@
 
 ## Ingreso por el ECOportal
 
-La función de borde `sso` (`/functions/v1/sso/...`) implementa el contrato del portal (ver [ECOportal · Ingreso único](/gabinete-ministerial/s/ecoportal/ingreso-unico)):
+La función de borde `sso` (`/functions/v1/sso/...`) implementa el contrato del portal (ver [ECOportal · Ingreso único](/gabinete-ministerial/s/ecoportal-ingreso-unico)):
 
 | Ruta | Función |
 | --- | --- |

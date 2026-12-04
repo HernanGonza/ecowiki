@@ -19,21 +19,49 @@ JOIN (VALUES
 ) AS v(slug, titulo, descripcion, orden, icono) ON true
 ON CONFLICT (space_id, slug) DO NOTHING;
 
+INSERT INTO sections (space_id, slug, titulo, descripcion, padre_id, orden, icono, acceso)
+SELECT p.space_id, v.slug, v.titulo, v.descripcion, p.id, v.orden, v.icono, 'general'
+FROM sections p
+JOIN spaces s ON s.id = p.space_id AND s.slug = 'gabinete-ministerial'
+JOIN (VALUES
+  ('ecodatos', 'ecodatos-arquitectura', 'Arquitectura', 'Tecnología, estructura y decisiones de diseño', 20, '🧱'),
+  ('ecodatos', 'ecodatos-accesos-y-roles', 'Accesos y roles', 'Ingreso, permisos y roles', 30, '🔑'),
+  ('ecodatos', 'ecodatos-despliegue', 'Despliegue y operación', 'Instalación, variables, actualización y copias', 40, '🚀'),
+  ('ecoportal', 'ecoportal-arquitectura', 'Arquitectura', 'Tecnología, estructura y decisiones de diseño', 20, '🧱'),
+  ('ecoportal', 'ecoportal-ingreso-unico', 'Ingreso único', 'Contrato para conectar un sistema con el portal', 30, '🔐'),
+  ('ecoportal', 'ecoportal-tarjetas-y-administracion', 'Tarjetas y administración', 'Alta, edición y baja de tarjetas desde el portal', 40, '🗂️'),
+  ('ecoportal', 'ecoportal-despliegue', 'Despliegue y operación', 'Instalación, variables, actualización y copias', 50, '🚀'),
+  ('ecoportal', 'ecoportal-pendientes', 'Estado y pendientes', 'Qué está hecho y qué falta', 60, '✅'),
+  ('ecoclaves', 'ecoclaves-arquitectura', 'Arquitectura', 'Tecnología, estructura y decisiones de diseño', 20, '🧱'),
+  ('ecoclaves', 'ecoclaves-despliegue', 'Despliegue y operación', 'Instalación, variables, actualización y copias', 30, '🚀'),
+  ('ecoclaves', 'ecoclaves-pendientes', 'Estado y pendientes', 'Qué está hecho y qué falta', 40, '✅'),
+  ('ecowiki', 'ecowiki-arquitectura', 'Arquitectura', 'Tecnología, estructura y decisiones de diseño', 20, '🧱'),
+  ('ecowiki', 'ecowiki-accesos-y-roles', 'Accesos y roles', 'Ingreso, permisos y roles', 30, '🔑'),
+  ('ecowiki', 'ecowiki-despliegue', 'Despliegue y operación', 'Instalación, variables, actualización y copias', 40, '🚀'),
+  ('ecowiki', 'ecowiki-pendientes', 'Estado y pendientes', 'Qué está hecho y qué falta', 50, '✅'),
+  ('ecosoporte', 'ecosoporte-arquitectura', 'Arquitectura', 'Tecnología, estructura y decisiones de diseño', 20, '🧱'),
+  ('ecosoporte', 'ecosoporte-accesos-y-roles', 'Accesos y roles', 'Ingreso, permisos y roles', 30, '🔑'),
+  ('ecosoporte', 'ecosoporte-despliegue', 'Despliegue y operación', 'Instalación, variables, actualización y copias', 40, '🚀'),
+  ('ecosoporte', 'ecosoporte-pendientes', 'Estado y pendientes', 'Qué está hecho y qué falta', 50, '✅')
+) AS v(padre, slug, titulo, descripcion, orden, icono) ON p.slug = v.padre
+ON CONFLICT (space_id, slug) DO NOTHING;
+
 WITH nuevas AS (
   INSERT INTO pages (section_id, slug, titulo, contenido_md, acceso, version)
   SELECT sec.id, v.slug, v.titulo, v.md, 'general', 1
   FROM sections sec
   JOIN spaces sp ON sp.id = sec.space_id AND sp.slug = 'gabinete-ministerial'
   JOIN (VALUES
-    ('sistemas', 'indice', 'Sistemas', $md$Documentación de los sistemas del Ministerio que están desplegados. Cada uno tiene su propia sección con qué es, arquitectura, accesos y roles, y despliegue y operación.
+    ('sistemas', 'indice', 'Sistemas', $md$Documentación de los sistemas del Ministerio que están desplegados. Cada uno tiene su propia sección, con subsecciones para arquitectura, accesos y roles, despliegue y operación, y estado y pendientes.
 
 | Sistema | Para qué sirve |
 | --- | --- |
-| [ECOportal](/gabinete-ministerial/s/ecoportal/indice) | Ingreso único y botonera de sistemas; panel para agregar tarjetas |
-| [ECOwiki](/gabinete-ministerial/s/ecowiki/indice) | Base de conocimiento del Ministerio |
-| [ECOsoporte](/gabinete-ministerial/s/ecosoporte/indice) | Pedidos de soporte informático |
-| [ECOclaves](/gabinete-ministerial/s/ecoclaves/indice) | Gestor de contraseñas |
-| [ECOdatos](/gabinete-ministerial/s/ecodatos/indice) | Formularios y datos ambientales, con aplicación móvil |$md$),
+| [ECOportal](/gabinete-ministerial/s/ecoportal) | Ingreso único y botonera de sistemas; panel para agregar tarjetas |
+| [ECOwiki](/gabinete-ministerial/s/ecowiki) | Base de conocimiento del Ministerio |
+| [ECOsoporte](/gabinete-ministerial/s/ecosoporte) | Pedidos de soporte informático |
+| [ECOclaves](/gabinete-ministerial/s/ecoclaves) | Gestor de contraseñas |
+| [ECOdatos](/gabinete-ministerial/s/ecodatos) | Formularios y datos ambientales, con aplicación móvil |
+| [ECOtrámites](/gabinete-ministerial/s/ecotramites) | Trámites, pagos y recaudación |$md$),
     ('ecodatos', 'indice', 'ECOdatos', $md$Plataforma de formularios y datos ambientales del Ministerio: relevamientos de campo, solicitudes, actas y perforaciones, con una web para el escritorio y una aplicación móvil. Dirección: `https://ecodatos.ecologia.misiones.gob.ar`.
 
 ## Partes
@@ -57,8 +85,8 @@ WITH nuevas AS (
 
 ## Sistemas relacionados
 
-La función `sso` de este backend también admite el modo de Alerta Temprana (variable `SSO_SISTEMA`). Ver [Accesos y roles](/gabinete-ministerial/s/ecodatos/accesos-y-roles).$md$),
-    ('ecodatos', 'arquitectura', 'Arquitectura', $md$## Servidor web (nginx)
+La función `sso` de este backend también admite el modo de Alerta Temprana (variable `SSO_SISTEMA`). Ver [Accesos y roles](/gabinete-ministerial/s/ecodatos-accesos-y-roles).$md$),
+    ('ecodatos-arquitectura', 'indice', 'Arquitectura', $md$## Servidor web (nginx)
 
 El nginx de la VM (`ecodatos/infra/nginx/nginx.conf`) recibe el tráfico y reparte:
 
@@ -95,9 +123,9 @@ Las migraciones propias están en `ecodatos/db/migraciones/` con fecha en el nom
 ## Servicio de correo
 
 `infra/mailer` (Node.js) envía por SMTP los informes y avisos; usa `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` y `SMTP_SENDER_NAME`.$md$),
-    ('ecodatos', 'accesos-y-roles', 'Accesos y roles', $md$## Ingreso por el ECOportal
+    ('ecodatos-accesos-y-roles', 'indice', 'Accesos y roles', $md$## Ingreso por el ECOportal
 
-La función de borde `sso` (`/functions/v1/sso/...`) implementa el contrato del portal (ver [ECOportal · Ingreso único](/gabinete-ministerial/s/ecoportal/ingreso-unico)):
+La función de borde `sso` (`/functions/v1/sso/...`) implementa el contrato del portal (ver [ECOportal · Ingreso único](/gabinete-ministerial/s/ecoportal-ingreso-unico)):
 
 | Ruta | Función |
 | --- | --- |
@@ -113,7 +141,7 @@ La pantalla de ingreso de la web (`/login`) sigue disponible, con recuperación 
 ## Roles y áreas
 
 Los usuarios, las áreas y los módulos se administran desde la web, a través de las funciones `users-*`, `areas-*` y `modulo-create`. Para conocer los permisos exactos de cada rol, ver el código de esas funciones y `ecodatos/db/`.$md$),
-    ('ecodatos', 'despliegue', 'Despliegue y operación', $md$## Puesta en marcha
+    ('ecodatos-despliegue', 'indice', 'Despliegue y operación', $md$## Puesta en marcha
 
 ```bash
 # en la carpeta del compose de ecodatos
@@ -168,7 +196,7 @@ El nginx de esta VM también reenvía `/mapas/` y `/geolytic-api/` al servidor d
 - **Botonera.** Muestra una tarjeta por sistema. Cada sistema con ingreso único responde si esa persona tiene acceso; si no lo tiene, la tarjeta no aparece.
 - **Pase firmado.** Al tocar una tarjeta, el portal emite un pase (JWT RS256, vida de 60 segundos, de un solo uso) y lo envía por POST al sistema, que abre su propia sesión.
 - **Enlaces directos.** Hay sistemas que no usan ingreso único (por ejemplo ECOclaves o el correo): su tarjeta es solo un enlace.
-- **Panel Administrar.** Las personas administradoras agregan, editan, ocultan y quitan tarjetas desde el propio portal. Ver [Tarjetas y panel de administración](/gabinete-ministerial/s/ecoportal/tarjetas-y-administracion).
+- **Panel Administrar.** Las personas administradoras agregan, editan, ocultan y quitan tarjetas desde el propio portal. Ver [Tarjetas y panel de administración](/gabinete-ministerial/s/ecoportal-tarjetas-y-administracion).
 
 ## Tarjetas actuales
 
@@ -180,15 +208,8 @@ El nginx de esta VM también reenvía `/mapas/` y `/geolytic-api/` al servidor d
 | ECOtrámites | Ingreso único |
 | Alerta Temprana | Ingreso único |
 | ECOclaves | Enlace directo |
-| ECOcorreo y ECOcorreo Admin | Enlace directo, visibles solo para el equipo de desarrollo |
-
-## Páginas de esta sección
-
-- Arquitectura
-- Ingreso único: contrato para conectar un sistema
-- Tarjetas y panel de administración
-- Despliegue y operación$md$),
-    ('ecoportal', 'arquitectura', 'Arquitectura', $md$## Tecnología
+| ECOcorreo y ECOcorreo Admin | Enlace directo, visibles solo para el equipo de desarrollo |$md$),
+    ('ecoportal-arquitectura', 'indice', 'Arquitectura', $md$## Tecnología
 
 | Parte | Tecnología |
 | --- | --- |
@@ -222,7 +243,7 @@ El nginx de esta VM también reenvía `/mapas/` y `/geolytic-api/` al servidor d
 - Los pedidos que modifican datos (`POST`, `PUT`, `DELETE`) se rechazan si vienen de otro origen.
 - Cabeceras: CSP con `form-action` limitado a los sistemas con ingreso único, `X-Frame-Options: DENY`, HSTS.
 - Nada de pases, claves ni secretos en los registros.$md$),
-    ('ecoportal', 'ingreso-unico', 'Ingreso único: contrato para conectar un sistema', $md$Para que un sistema nuevo tenga ingreso único con el portal, debe implementar dos rutas y verificar el pase. Los kits de `kit/php`, `kit/node` y `kit/supabase` ya lo resuelven. Un sistema que no lo necesita se carga como enlace directo y no requiere nada de esto.
+    ('ecoportal-ingreso-unico', 'indice', 'Ingreso único', $md$Para que un sistema nuevo tenga ingreso único con el portal, debe implementar dos rutas y verificar el pase. Los kits de `kit/php`, `kit/node` y `kit/supabase` ya lo resuelven. Un sistema que no lo necesita se carga como enlace directo y no requiere nada de esto.
 
 ## El pase
 
@@ -262,7 +283,7 @@ docker compose exec portal-api npm run sistemas:listar
 ```
 
 Cada elemento del JSON lleva `id`, `nombre`, `descripcion`, `icono`, `url_login`, `url_acceso`, `siempre_visible` y, si corresponde, `rol_base` o `solo_para`. En producción las direcciones deben ser `https`.$md$),
-    ('ecoportal', 'tarjetas-y-administracion', 'Tarjetas y panel de administración', $md$Las personas administradoras ven un botón **Administrar** en la parte superior del portal. Desde ahí agregan sistemas sin tocar la consola.
+    ('ecoportal-tarjetas-y-administracion', 'indice', 'Tarjetas y administración', $md$Las personas administradoras ven un botón **Administrar** en la parte superior del portal. Desde ahí agregan sistemas sin tocar la consola.
 
 ## Quién es administrador
 
@@ -309,7 +330,7 @@ Todas exigen sesión y permiso de administrador.
 | `POST /api/admin/sistemas` | Alta de un enlace directo |
 | `PUT /api/admin/sistemas/:id` | Cambios parciales |
 | `DELETE /api/admin/sistemas/:id` | Baja de un enlace directo |$md$),
-    ('ecoportal', 'despliegue', 'Despliegue y operación', $md$Producción: `https://ecoportal.ecologia.misiones.gob.ar`, en la VM de Personal. El repositorio trae `docker-compose.yml` con `portal-db`, `portal-api` y `portal-web`.
+    ('ecoportal-despliegue', 'indice', 'Despliegue y operación', $md$Producción: `https://ecoportal.ecologia.misiones.gob.ar`, en la VM de Personal. El repositorio trae `docker-compose.yml` con `portal-db`, `portal-api` y `portal-web`.
 
 ## Variables principales (`.env`)
 
@@ -365,6 +386,20 @@ Mover `secrets/sso-private.pem` a otro nombre, correr `deploy/generar-clave.sh` 
 | Todas las personas se bloquean a la vez | `TRUST_PROXY` con menos saltos de los reales |
 | Una tarjeta aparece gris («No disponible») | El sistema no respondió a `/sso/acceso` en 3 segundos |
 | `portal-api` no arranca | Falta una variable obligatoria; ver `docker compose logs portal-api` |$md$),
+    ('ecoportal-pendientes', 'indice', 'Estado y pendientes', $md$## Estado
+
+- En producción, conectado a la base de Personal con un usuario de solo lectura.
+- Panel **Administrar** disponible para los correos de `PORTAL_ADMINS`.
+
+## Límites actuales
+
+- El panel solo crea **enlaces directos**. Un sistema nuevo con ingreso único requiere implementar el kit (`/sso/acceso` y `/sso/login`) y cargarse con `sistemas:cargar`.
+- La dirección de un sistema con ingreso único no se edita desde el panel, a propósito: ahí viaja el pase de la persona.
+
+## Pendientes
+
+- Definir las copias de seguridad de la base del portal en la infraestructura nueva.
+- Cargar la lista de administradores (`PORTAL_ADMINS`) en el `.env` de producción si todavía no está.$md$),
     ('ecoclaves', 'indice', 'ECOclaves', $md$Gestor de contraseñas del Ministerio, basado en Vaultwarden (compatible con Bitwarden), con la identidad visual del Ministerio. Dirección: `https://ecoclaves.ecologia.misiones.gob.ar`.
 
 ## Para qué sirve
@@ -384,7 +419,7 @@ ECOclaves **no** usa el ingreso único del ECOportal: su tarjeta en el portal es
 ## Qué no va en la wiki
 
 Las contraseñas viven solo en ECOclaves. La wiki guarda únicamente el nombre del item de referencia.$md$),
-    ('ecoclaves', 'arquitectura', 'Arquitectura', $md$## Servicios
+    ('ecoclaves-arquitectura', 'indice', 'Arquitectura', $md$## Servicios
 
 | Servicio | Función |
 | --- | --- |
@@ -417,7 +452,7 @@ npm run dev      # https://localhost:5180 (aceptar el certificado de desarrollo)
 ```
 
 Baja el Vaultwarden oficial desde su imagen y lo ejecuta con datos propios en `.dev/`. `npm run dev:reset` borra los datos de prueba.$md$),
-    ('ecoclaves', 'despliegue', 'Despliegue y operación', $md$## Variables (`.env`, permisos 600, no se commitea)
+    ('ecoclaves-despliegue', 'indice', 'Despliegue y operación', $md$## Variables (`.env`, permisos 600, no se commitea)
 
 | Variable | Valor |
 | --- | --- |
@@ -461,6 +496,15 @@ Todo el estado está en `./vw-data` (base de datos, adjuntos y claves del servid
 | No se ven los cambios de textos o estilo | Caché del navegador; recargar con Ctrl+Shift+R |
 | `/admin` da 404 desde la red interna | El proxy no informa la IP real del cliente |
 | El tema no cambia después de `git pull` | Falta `--force-recreate` |$md$),
+    ('ecoclaves-pendientes', 'indice', 'Estado y pendientes', $md$## Estado
+
+- En producción, con el tema del Ministerio y vista de celular ajustada.
+- Registro de cuentas e invitaciones cerrados (`SIGNUPS_ALLOWED=false`, `INVITATIONS_ALLOWED=false`).
+
+## Pendientes
+
+- **Registro de personas nuevas:** agregar el botón «Registrarse» en la pantalla de ingreso cuando el servidor de correo propio esté funcionando, para que quienes aún no tienen clave maestra puedan crearla.
+- Definir las copias de seguridad de `vw-data` en la infraestructura nueva.$md$),
     ('ecowiki', 'indice', 'ECOwiki', $md$Base de conocimiento del Ministerio. Cada área tiene su espacio, con secciones, páginas, anuncios, estado de sistemas y referencias a credenciales. Dirección: `https://ecowiki.ecologia.misiones.gob.ar`.
 
 ## Qué ofrece
@@ -477,7 +521,7 @@ Todo el estado está en `./vw-data` (base de datos, adjuntos y claves del servid
 ## Espacios
 
 Ordenamiento Territorial, Gabinete y Áreas Centrales (con *Proc. I.S. y Cómputos* y la subárea restringida *Desarrollo y Sistemas*, donde está esta documentación).$md$),
-    ('ecowiki', 'arquitectura', 'Arquitectura', $md$## Tecnología
+    ('ecowiki-arquitectura', 'indice', 'Arquitectura', $md$## Tecnología
 
 | Parte | Tecnología |
 | --- | --- |
@@ -508,9 +552,9 @@ Se suben arrastrando o pegando. Permitidos: png, jpg, gif, webp, pdf, docx, xlsx
 ## Plantilla visual (`/eco/`)
 
 La guía interactiva, las capturas y el zip de la plantilla visual se sirven dentro de la wiki en `/eco/`, con la misma restricción que la subárea *Desarrollo y Sistemas*. Los archivos vienen del volumen `./eco`.$md$),
-    ('ecowiki', 'accesos-y-roles', 'Accesos y roles', $md$## Ingreso
+    ('ecowiki-accesos-y-roles', 'indice', 'Accesos y roles', $md$## Ingreso
 
-- **Por el ECOportal** (recomendado): ver [ECOportal · Ingreso único](/gabinete-ministerial/s/ecoportal/ingreso-unico). Quien ingresa por primera vez queda como lector.
+- **Por el ECOportal** (recomendado): ver [ECOportal · Ingreso único](/gabinete-ministerial/s/ecoportal-ingreso-unico). Quien ingresa por primera vez queda como lector.
 - **Con contraseña**, como respaldo, en `/login`.
 
 ## Roles
@@ -539,7 +583,7 @@ Con ingreso único el alta es automática (lector). Para dar un rol: **Administr
 ## Auditoría
 
 Se registran `login_sso`, `sso_rechazado` y los cambios de contenido. Nunca se guardan pases ni contraseñas.$md$),
-    ('ecowiki', 'despliegue', 'Despliegue y operación', $md$La wiki corre con Docker Compose (`db`, `api`, `web`). Dirección pública: `https://ecowiki.ecologia.misiones.gob.ar`.
+    ('ecowiki-despliegue', 'indice', 'Despliegue y operación', $md$La wiki corre con Docker Compose (`db`, `api`, `web`). Dirección pública: `https://ecowiki.ecologia.misiones.gob.ar`.
 
 ## Variables principales (`.env`)
 
@@ -587,6 +631,17 @@ La base está en el volumen `wiki_db` y los archivos subidos en `wiki_files`. Am
 ## Monitor de sistemas
 
 La API (nunca el navegador) verifica cada 60 s los sistemas activos: con `url`, un `HEAD` con timeout de 5 s y certificados estrictos; sin `url`, una conexión TCP a `ip:puerto`. Menos de 2 s es en línea, de 2 a 5 s es lento, y error, timeout o 5xx es caído. Se conservan 30 días de verificaciones.$md$),
+    ('ecowiki-pendientes', 'indice', 'Estado y pendientes', $md$## Estado
+
+- En producción, con ingreso único desde el ECOportal y el login con contraseña como respaldo.
+- Documentación de los sistemas cargada en *Desarrollo y Sistemas → Sistemas*.
+
+## Pendientes
+
+- **Anuncios:** siguen guardándose en Markdown. La columna `announcements.cuerpo_json` ya existe, pero faltan la API y la pantalla para el editor de bloques.
+- **Monitor de sistemas:** anotar los hosts que no resultan alcanzables desde el contenedor `api` (aparecen como caídos aunque funcionen).
+- **Archivos huérfanos:** los archivos subidos y luego no usados no se limpian solos.
+- Definir las copias de seguridad de `wiki_db` y `wiki_files` en la infraestructura nueva.$md$),
     ('ecosoporte', 'indice', 'ECOsoporte', $md$Pedidos de soporte informático del Ministerio: las personas piden ayuda desde la computadora o el celular y el equipo de Desarrollo y Soporte la gestiona con tablero kanban, mensajería en tiempo real, plazos y estadísticas. Dirección: `https://ecosoporte.ecologia.misiones.gob.ar`.
 
 ## Qué ofrece
@@ -612,7 +667,7 @@ Quien figura en Personal y entra por primera vez desde el ECOportal se crea como
 ## Documentación del repositorio
 
 `docs/SPEC.md` (especificación), `docs/API.md` (contrato HTTP), `docs/DECISIONES.md`, `docs/OPERACION.md` y `docs/PERFORMANCE.md`.$md$),
-    ('ecosoporte', 'arquitectura', 'Arquitectura', $md$```mermaid
+    ('ecosoporte-arquitectura', 'indice', 'Arquitectura', $md$```mermaid
 flowchart LR
   N[Navegador<br/>React] -->|HTTP| P[Caddy<br/>web + proxy]
   N <-->|Socket.IO| P
@@ -653,7 +708,7 @@ La API no encola ni emite eventos por su cuenta: cada cambio escribe un evento e
 ## Contenedores
 
 `proxy` (Caddy: web, `/api`, `/auth/portal`, `/socket.io`; `/dev` bloqueado), `api` (al arrancar migra, carga datos iniciales y actualiza permisos), `worker`, `db` y, opcionalmente, `metabase`. Solo el proxy publica un puerto.$md$),
-    ('ecosoporte', 'accesos-y-roles', 'Accesos y roles', $md$## Ingreso desde el ECOportal
+    ('ecosoporte-accesos-y-roles', 'indice', 'Accesos y roles', $md$## Ingreso desde el ECOportal
 
 El portal autentica a la persona y la envía con un pase firmado. ECOsoporte lo valida, abre una sesión propia y quita el pase de la dirección.
 
@@ -684,7 +739,7 @@ docker compose exec api cat /data/secretos/admin-inicial
 ```
 
 Cambiar la contraseña y borrar ese archivo.$md$),
-    ('ecosoporte', 'despliegue', 'Despliegue y operación', $md$## Instalar
+    ('ecosoporte-despliegue', 'indice', 'Despliegue y operación', $md$## Instalar
 
 ```bash
 cp .env.example .env     # completar lo marcado [OBLIGATORIO]
@@ -742,7 +797,16 @@ docker compose --profile stats up -d
 | `npm test` | Pruebas unitarias y de integración |
 | `npm run e2e` | Pruebas de punta a punta |
 | `npm run db:migrate` · `db:seed` · `db:reset` | Base de datos (`db:reset` borra los datos) |
-| `npm run dev:token -- --email <correo>` | Dirección de ingreso como si viniera del portal |$md$)
+| `npm run dev:token -- --email <correo>` | Dirección de ingreso como si viniera del portal |$md$),
+    ('ecosoporte-pendientes', 'indice', 'Estado y pendientes', $md$## Estado
+
+- En producción, con ingreso desde el ECOportal y el ingreso con contraseña como respaldo.
+
+## Pendientes
+
+- **Correo saliente:** sin un servidor SMTP configurado no se envían avisos ni recuperos de clave. Depende del servidor de correo propio del Ministerio (Stalwart), que está en preparación.
+- Definir las copias de seguridad de `pgdata`, `uploads` y `secretos` en la infraestructura nueva.
+- Metabase (estadísticas) es opcional y no está habilitado por defecto.$md$)
 ) AS v(seccion, slug, titulo, md) ON v.seccion = sec.slug
   ON CONFLICT (section_id, slug) DO NOTHING
   RETURNING id, titulo, contenido_md

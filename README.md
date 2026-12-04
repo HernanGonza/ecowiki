@@ -174,8 +174,10 @@ en la Wiki (el caso "duplicado" del contrato no aplica acá).
 
 Las páginas de ECOdatos, ECOportal, ECOclaves, ECOwiki y ECOsoporte (subárea restringida *Desarrollo y Sistemas*) se escriben como
 Markdown en `docs-sistemas/<sistema>/NN-slug.md` y `python3 scripts/generar-seed-sistemas.py` genera `db/seed/010_documentacion_sistemas.sql`.
-El seed solo crea lo que falta (no pisa páginas editadas en la wiki). Para quitar de una wiki ya cargada la vieja sección *Recaudaciones*:
-`docker compose exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < db/manual/borrar-recaudaciones.sql`.
+Cada sistema es una sección de *Desarrollo y Sistemas → Sistemas*, con una subsección por tema (arquitectura, accesos y roles, despliegue, pendientes), cada una con su página `indice`.
+El seed solo crea lo que falta (no pisa páginas editadas en la wiki). Para regenerar en una wiki que ya lo tiene cargado, el mismo script escribe
+`db/manual/recrear-documentacion-sistemas.sql`, que **borra y vuelve a crear** esas cinco secciones (no toca ECOtrámites):
+`docker compose exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < db/manual/recrear-documentacion-sistemas.sql`.
 
 ## Usuarios y roles por espacio
 

@@ -23,4 +23,4 @@ Plataforma de formularios y datos ambientales del Ministerio: relevamientos de c
 
 ## Sistemas relacionados
 
-La función `sso` de este backend también admite el modo de Alerta Temprana (variable `SSO_SISTEMA`). Ver [Accesos y roles](/gabinete-ministerial/s/ecodatos/accesos-y-roles).
+La función `sso` de este backend también admite el modo de Alerta Temprana (variable `SSO_SISTEMA`). Ver [Accesos y roles](/gabinete-ministerial/s/ecodatos-accesos-y-roles).

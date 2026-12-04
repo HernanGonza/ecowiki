@@ -1,4 +1,4 @@
-# Tarjetas y panel de administración
+# Tarjetas y administración
 
 Las personas administradoras ven un botón **Administrar** en la parte superior del portal. Desde ahí agregan sistemas sin tocar la consola.
 

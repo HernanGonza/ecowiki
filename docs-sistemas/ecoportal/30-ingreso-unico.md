@@ -1,4 +1,4 @@
-# Ingreso único: contrato para conectar un sistema
+# Ingreso único
 
 Para que un sistema nuevo tenga ingreso único con el portal, debe implementar dos rutas y verificar el pase. Los kits de `kit/php`, `kit/node` y `kit/supabase` ya lo resuelven. Un sistema que no lo necesita se carga como enlace directo y no requiere nada de esto.
 

@@ -2,7 +2,7 @@
 
 ## Ingreso
 
-- **Por el ECOportal** (recomendado): ver [ECOportal · Ingreso único](/gabinete-ministerial/s/ecoportal/ingreso-unico). Quien ingresa por primera vez queda como lector.
+- **Por el ECOportal** (recomendado): ver [ECOportal · Ingreso único](/gabinete-ministerial/s/ecoportal-ingreso-unico). Quien ingresa por primera vez queda como lector.
 - **Con contraseña**, como respaldo, en `/login`.
 
 ## Roles
