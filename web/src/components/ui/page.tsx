@@ -1,8 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { alerta, toast } from '@/ui/feedback';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { AlertCircle, ChevronRight, Inbox } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ChevronRight, Inbox } from 'lucide-react';
 import { cn } from '@/ui/cn';
 
 /** Envuelve una página: entra con un fundido + leve subida cada vez que se monta. */
@@ -16,9 +16,27 @@ export function PageEnter({ children, className }: { children: ReactNode; classN
 
 export interface Crumb { to?: string; label: string }
 
+/** «Volver»: al paso anterior del historial si lo hay dentro de la wiki; si se entró directo por un enlace, al nivel de arriba de la ruta. */
+function BotonVolver({ items }: { items: Crumb[] }) {
+  const navigate = useNavigate();
+  const padre = [...items].slice(0, -1).reverse().find((c) => c.to);
+  const hayHistorial = typeof window !== 'undefined' && (window.history.state?.idx ?? 0) > 0;
+  if (!hayHistorial && !padre) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => (hayHistorial ? navigate(-1) : navigate(padre!.to!))}
+      className="mr-1 inline-flex items-center gap-1 rounded-full border bg-card px-2.5 py-1 text-[0.8rem] font-semibold text-foreground transition hover:border-primary hover:text-primary"
+    >
+      <ArrowLeft className="size-3.5" aria-hidden="true" /> Volver
+    </button>
+  );
+}
+
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <nav aria-label="Ruta" className="mb-3 flex flex-wrap items-center gap-1 text-[0.82rem] text-muted-foreground">
+      <BotonVolver items={items} />
       {items.map((c, i) => (
         <span key={i} className="inline-flex items-center gap-1">
           {i > 0 && <ChevronRight className="size-3.5 opacity-60" aria-hidden="true" />}
