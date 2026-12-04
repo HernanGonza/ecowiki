@@ -168,6 +168,13 @@ en la Wiki (el caso "duplicado" del contrato no aplica acá).
 5. Dar de alta el sistema `wiki` en el portal (`url_login=https://ecodatos.ecologia.misiones.gob.ar/wiki/sso/login`,
    `url_acceso=.../wiki/sso/acceso`) y probar el ingreso desde la botonera.
 
+## Documentación de los sistemas (`docs-sistemas/`)
+
+Las páginas de ECOdatos, ECOportal, ECOclaves, ECOwiki y ECOsoporte (subárea restringida *Desarrollo y Sistemas*) se escriben como
+Markdown en `docs-sistemas/<sistema>/NN-slug.md` y `python3 scripts/generar-seed-sistemas.py` genera `db/seed/010_documentacion_sistemas.sql`.
+El seed solo crea lo que falta (no pisa páginas editadas en la wiki). Para quitar de una wiki ya cargada la vieja sección *Recaudaciones*:
+`docker compose exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < db/manual/borrar-recaudaciones.sql`.
+
 ## Usuarios y roles por espacio
 
 Desde **Administración → Usuarios y roles** (solo administrador global):
